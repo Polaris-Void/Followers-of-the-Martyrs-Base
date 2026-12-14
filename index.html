@@ -1,0 +1,2664 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>رهروان شهدا | پایگاه مقاومت بسیج</title>
+<meta name="description" content="وب‌سایت و کانال رسمی پایگاه مقاومت بسیج رهروان شهدا — برنامه‌های هفتگی، گزارش فعالیت‌ها، خاطرات، رویدادها، اخبار و اطلاعیه‌ها.">
+<meta name="theme-color" content="#0B3B2C">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="%230E5A41"/><path d="M28 82V52a22 22 0 0 1 44 0v30" fill="none" stroke="%23F3EEE2" stroke-width="7"/><path d="M50 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="%23F2A71B"/><rect x="20" y="82" width="60" height="7" fill="%23F3EEE2"/></svg>'>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;700;800;900&display=swap">
+<script>
+/* جلوگیری از چشمک حالت تاریک، پیش از کشیده‌شدن صفحه */
+(function(){try{
+  var t=null;try{t=localStorage.getItem('rs-theme');}catch(e){}
+  if(!t)t=window.matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+  document.documentElement.dataset.theme=t;
+}catch(e){}})();
+</script>
+<style>
+/* ===================== TOKENS ===================== */
+:root{
+  --paper:#F3EEE2;
+  --paper-2:#EAE3D2;
+  --white:#FBF9F2;
+  --ink:#171512;
+  --ink-soft:#4A453D;
+  --green:#0E5A41;
+  --green-deep:#0B3B2C;
+  --green-deep-2:#0D4231;
+  --green-bright:#3FA37A;
+  --amber:#F2A71B;
+  --red:#CE3A2A;
+  --line:#171512;
+  --grid:rgba(23,21,18,.055);
+  --shadow:#171512;
+  --panel:#FBF9F2;
+  --font-fa:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+  --mono:'Vazirmatn','Segoe UI',Tahoma,sans-serif;
+  --bw:3px; /* قلمروی ضخیم */
+  --container:1200px;
+  --r-sm:6px; --r-md:10px; --r-lg:14px; /* گردی ملایم گوشه‌ها */
+}
+[data-theme="dark"]{
+  --paper:#16180F;
+  --paper-2:#1C1F14;
+  --white:#20241A;
+  --ink:#F0EBDC;
+  --ink-soft:#B9B4A4;
+  --green:#3FA37A;
+  --green-deep:#0C2E23;
+  --green-deep-2:#0F3729;
+  --green-bright:#4FBF92;
+  --amber:#F2A71B;
+  --red:#E8604F;
+  --line:#F0EBDC;
+  --grid:rgba(240,235,220,.05);
+  --shadow:#000;
+  --panel:#20241A;
+  color-scheme:dark;
+}
+
+/* ===================== پایه ===================== */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:light}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+body{
+  font-family:var(--font-fa);
+  background-color:var(--paper);
+  background-image:linear-gradient(var(--grid) 1px,transparent 1px),linear-gradient(90deg,var(--grid) 1px,transparent 1px);
+  background-size:34px 34px;
+  color:var(--ink);
+  line-height:1.95;
+  font-size:16px;
+  overflow-x:hidden;
+  transition:background-color .3s,color .3s;
+}
+::selection{background:var(--green);color:#F3EEE2}
+img,svg{max-width:100%;height:auto;display:block}
+a{color:inherit;text-decoration:none}
+button{font-family:inherit;cursor:pointer}
+input,select,textarea{font-family:inherit}
+:focus-visible{outline:3px dashed var(--green);outline-offset:3px}
+::-webkit-scrollbar{width:14px;height:14px}
+::-webkit-scrollbar-track{background:var(--paper-2);border-right:2px solid var(--ink)}
+::-webkit-scrollbar-thumb{background:var(--green);border:2px solid var(--ink)}
+.container{max-width:var(--container);margin-inline:auto;padding-inline:24px}
+.mono{font-family:var(--mono);font-weight:700;letter-spacing:.02em}
+
+/* پرش به محتوا */
+.skip-link{
+  position:fixed;top:-100px;right:16px;z-index:2000;
+  background:var(--amber);color:#171512;border:var(--bw) solid #171512;
+  box-shadow:-5px 5px 0 #171512;padding:.5em 1.2em;font-weight:800;
+  transition:top .2s;
+}
+.skip-link:focus{top:12px}
+
+/* نوار پیشرفت اسکرول */
+.scroll-progress{position:fixed;top:0;right:0;height:5px;width:0;background:var(--amber);border-left:2px solid var(--ink);z-index:1500}
+
+/* ===================== دکمه‌ها ===================== */
+.btn{
+  display:inline-flex;align-items:center;justify-content:center;gap:.5em;
+  border:var(--bw) solid var(--line);background:var(--white);color:var(--ink);
+  box-shadow:-5px 5px 0 var(--shadow);
+  font-weight:800;font-size:1rem;padding:.7em 1.6em;line-height:1.6;
+  transition:transform .15s ease,box-shadow .15s ease,background-color .2s;
+  user-select:none;
+}
+.btn:hover{transform:translate(2px,-2px);box-shadow:-8px 8px 0 var(--shadow)}
+.btn:active{transform:translate(-5px,5px);box-shadow:0 0 0 var(--shadow)}
+.btn-primary{background:var(--green);color:#F6F2E6}
+.btn-primary:hover{background:#0C4E38}
+[data-theme="dark"] .btn-primary{background:var(--green);color:#10130E}
+.btn-amber{background:var(--amber);color:#171512}
+.btn-dark{background:var(--ink);color:var(--paper)}
+[data-theme="dark"] .btn-dark{background:var(--paper);color:#171512;box-shadow:-5px 5px 0 rgba(0,0,0,.7)}
+.btn-lg{font-size:1.15rem;padding:.85em 2em}
+.btn-sm{font-size:.85rem;padding:.45em 1.1em;box-shadow:-4px 4px 0 var(--shadow)}
+.btn-sm:active{transform:translate(-4px,4px)}
+.btn-block{width:100%}
+.btn .icon{width:1.15em;height:1.15em;flex:none}
+
+/* ===================== تیکر اطلاعیه ===================== */
+.ticker{
+  background:var(--ink);color:var(--paper);
+  border-bottom:var(--bw) solid var(--ink);
+  display:flex;align-items:stretch;overflow:hidden;
+  font-size:.85rem;font-weight:700;
+}
+[data-theme="dark"] .ticker{background:#0C0E09;color:#EDE7D6}
+.ticker__label{
+  flex:none;display:flex;align-items:center;gap:.5em;
+  background:var(--red);color:#FBF9F2;padding:.5em 1.1em;
+  border-left:var(--bw) solid var(--ink);font-weight:900;white-space:nowrap;
+}
+.ticker__label .icon{width:1.1em;height:1.1em}
+.ticker__viewport{overflow:hidden;flex:1;display:flex;align-items:center}
+.ticker__track{display:flex;width:max-content;animation:ticker 42s linear infinite}
+.ticker:hover .ticker__track{animation-play-state:paused}
+.ticker__group{display:flex;align-items:center;white-space:nowrap;padding-block:.5em}
+.ticker__item{display:inline-flex;align-items:center}
+.ticker__item::after{
+  content:"";display:inline-block;width:8px;height:8px;
+  background:var(--amber);margin-inline:1.6em;flex:none;
+}
+@keyframes ticker{from{transform:translateX(0)}to{transform:translateX(50%)}}
+
+/* ===================== هدر ===================== */
+.site-header{
+  position:sticky;top:0;z-index:1000;
+  background:var(--paper);border-bottom:var(--bw) solid var(--ink);
+  transition:box-shadow .2s;
+}
+.site-header.is-scrolled{box-shadow:0 4px 0 rgba(23,21,18,.18)}
+.header-inner{display:flex;align-items:center;gap:20px;min-height:76px}
+.brand{display:flex;align-items:center;gap:12px;flex:none}
+.brand__mark{
+  width:52px;height:52px;flex:none;
+  border:var(--bw) solid var(--line);box-shadow:-4px 4px 0 var(--shadow);
+  background:var(--green);
+  transition:transform .2s;
+}
+.brand:hover .brand__mark{transform:rotate(-4deg)}
+.brand__name{display:flex;flex-direction:column;line-height:1.4}
+.brand__name strong{font-size:1.3rem;font-weight:900;color:var(--green)}
+[data-theme="dark"] .brand__name strong{color:var(--green-bright)}
+.brand__name span{font-size:.72rem;font-weight:700;color:var(--ink-soft)}
+.main-nav{display:flex;align-items:center;gap:4px;margin-inline-start:auto;flex-wrap:wrap}
+.main-nav a{
+  padding:.45em .85em;font-weight:800;font-size:.95rem;
+  border:var(--bw) solid transparent;position:relative;
+  transition:border-color .15s,background-color .15s;
+}
+.main-nav a:hover{border-color:var(--line);background:var(--paper-2)}
+.main-nav a[aria-current="true"]{background:var(--green);color:#F6F2E6;border-color:var(--line);box-shadow:-3px 3px 0 var(--shadow)}
+.header-actions{display:flex;align-items:center;gap:10px;margin-inline-start:auto}
+.header-actions .btn{margin-inline-start:4px}
+.icon-btn{
+  width:44px;height:44px;display:inline-flex;align-items:center;justify-content:center;
+  border:var(--bw) solid var(--line);background:var(--white);color:var(--ink);
+  box-shadow:-4px 4px 0 var(--shadow);transition:transform .15s,box-shadow .15s;
+}
+.icon-btn:hover{transform:translate(2px,-2px);box-shadow:-6px 6px 0 var(--shadow)}
+.icon-btn:active{transform:translate(-4px,4px);box-shadow:0 0 0 var(--shadow)}
+.icon-btn .icon{width:22px;height:22px}
+.nav-toggle{display:none}
+.theme-toggle .icon-sun{display:none}
+[data-theme="dark"] .theme-toggle .icon-sun{display:block}
+[data-theme="dark"] .theme-toggle .icon-moon{display:none}
+
+/* ===================== بخش‌ها ===================== */
+.section{border-top:var(--bw) solid var(--line);padding-block:72px;position:relative}
+.section--tint{background:var(--paper-2)}
+.section--dark{
+  background:var(--green-deep);
+  background-image:linear-gradient(rgba(243,238,226,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(243,238,226,.06) 1px,transparent 1px);
+  background-size:34px 34px;
+  --line:#F3EEE2;--shadow:#031410;--panel:#104734;--ink-soft:#BFD3C6;
+  color:#F3EEE2;
+}
+.sec-head{display:flex;align-items:flex-start;gap:24px;margin-bottom:44px;flex-wrap:wrap}
+.sec-head__text{flex:1;min-width:260px}
+.kicker{
+  display:inline-block;background:var(--amber);color:#171512;
+  border:var(--bw) solid #171512;box-shadow:-4px 4px 0 var(--shadow);
+  font-weight:900;font-size:.85rem;padding:.3em 1em;
+  transform:rotate(-1.6deg);margin-bottom:18px;
+}
+.sec-title{
+  font-size:clamp(1.7rem,4.6vw,2.9rem);font-weight:900;line-height:1.45;
+  color:var(--ink);
+}
+.sec-title .green{color:var(--green)}
+.section--dark .sec-title .green{color:var(--green-bright)}
+.sec-note{max-width:640px;color:var(--ink-soft);font-weight:500;margin-top:10px}
+.sec-index{
+  font-family:var(--mono);font-weight:700;font-size:clamp(3rem,9vw,6rem);line-height:1;
+  color:transparent;-webkit-text-stroke:2px var(--ink);opacity:.22;flex:none;
+  direction:ltr;margin-top:6px;
+}
+.section--dark .sec-index{-webkit-text-stroke:2px #F3EEE2}
+.section--dark .sec-title{color:#F3EEE2}
+.section--dark .sec-note{color:#CFE4D6}
+
+/* ===================== هیرو ===================== */
+.hero{padding-block:0;border-top:none}
+.hero__grid{
+  display:grid;grid-template-columns:1.25fr .75fr;gap:40px;
+  align-items:center;min-height:560px;padding-block:64px;
+}
+.hero__kicker-row{display:flex;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:26px}
+.hero__kicker-row .mono-tag{
+  font-family:var(--mono);font-size:.68rem;font-weight:700;color:var(--ink-soft);
+  border:2px solid var(--ink);padding:.2em .7em;background:var(--white);
+  direction:ltr;
+}
+.hero h1{
+  font-size:clamp(2.2rem,6.4vw,4.4rem);font-weight:900;line-height:1.5;
+  color:var(--ink);margin-bottom:20px;
+}
+.hero h1 .green{color:var(--green)}
+[data-theme="dark"] .hero h1 .green{color:var(--green-bright)}
+.hero h1 mark{
+  background:var(--amber);color:#171512;
+  padding:.02em .18em;border:3px solid var(--ink);
+  box-shadow:-5px 5px 0 rgba(23,21,18,.28);
+}
+.hero__sub{font-size:1.12rem;color:var(--ink-soft);max-width:560px;margin-bottom:30px}
+.hero__cta{display:flex;gap:16px;flex-wrap:wrap;margin-bottom:36px}
+.hero__quote{
+  border-right:8px solid var(--green);border-top:var(--bw) solid var(--line);
+  border-bottom:var(--bw) solid var(--line);border-left:var(--bw) solid var(--line);
+  background:var(--white);padding:16px 22px;max-width:560px;
+  box-shadow:-6px 6px 0 var(--shadow);
+}
+.hero__quote p{font-size:1.05rem;font-weight:700;color:var(--ink)}
+.hero__quote cite{display:block;font-style:normal;font-size:.8rem;font-weight:700;color:var(--ink-soft);margin-top:4px}
+.hero__stats{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:0;margin-top:44px;
+  border:var(--bw) solid var(--line);background:var(--white);
+  box-shadow:-7px 7px 0 var(--shadow);
+}
+.hero__stat{padding:18px 14px;text-align:center;border-left:var(--bw) solid var(--line)}
+.hero__stat:last-child{border-left:none}
+.hero__stat b{display:block;font-size:clamp(1.5rem,3.5vw,2.3rem);font-weight:900;color:var(--green);line-height:1.3}
+[data-theme="dark"] .hero__stat b{color:var(--green-bright)}
+.hero__stat span{font-size:.82rem;font-weight:700;color:var(--ink-soft)}
+.hero__art{position:relative;display:flex;justify-content:center}
+.hero__emblem{width:min(320px,70%);filter:drop-shadow(-10px 10px 0 rgba(23,21,18,.85))}
+[data-theme="dark"] .hero__emblem{filter:drop-shadow(-10px 10px 0 rgba(0,0,0,.6))}
+.sticker{
+  position:absolute;background:var(--amber);color:#171512;border:var(--bw) solid #171512;
+  box-shadow:-4px 4px 0 #171512;font-weight:900;font-size:.85rem;
+  padding:.4em 1em;white-space:nowrap;
+}
+.sticker--1{top:6%;right:-2%;transform:rotate(5deg)}
+.sticker--2{bottom:10%;left:-4%;transform:rotate(-6deg);background:var(--red);color:#FBF9F2}
+.sticker--3{bottom:-3%;right:8%;transform:rotate(3deg);background:#FBF9F2}
+/* ===================== نوار زنده ===================== */
+.live-strip{
+  background:var(--green-deep);color:#F3EEE2;
+  background-image:linear-gradient(rgba(243,238,226,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(243,238,226,.06) 1px,transparent 1px);
+  background-size:34px 34px;
+  border-top:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);
+  padding-block:34px;
+}
+.live-strip :focus-visible{outline-color:var(--amber)}
+.live-grid{display:grid;grid-template-columns:1fr 1.7fr 1.1fr;gap:22px}
+.live-block{
+  background:var(--green-deep-2);border:var(--bw) solid #F3EEE2;
+  box-shadow:-6px 6px 0 rgba(0,0,0,.55);padding:18px 20px;
+}
+.live-block__title{
+  display:flex;align-items:center;gap:8px;font-weight:900;font-size:.85rem;
+  color:#CFE4D6;margin-bottom:10px;
+}
+.live-block__title .icon{width:18px;height:18px}
+.live-clock{font-size:clamp(2rem,4vw,2.9rem);font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;unicode-bidi:embed}
+.live-date{font-size:.95rem;font-weight:700;color:#CFE4D6;margin-top:6px}
+.prayer-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:10px}
+.prayer-chip{
+  background:var(--green-deep);border:2px solid #F3EEE2;padding:8px 10px;
+  display:flex;flex-direction:column;gap:2px;position:relative;
+  transition:background-color .2s;
+}
+.prayer-chip dt{font-size:.72rem;font-weight:700;color:#B9D2C3}
+.prayer-chip dd{font-size:1.05rem;font-weight:900;font-variant-numeric:tabular-nums;direction:ltr;text-align:right;unicode-bidi:embed}
+.prayer-chip.is-next{background:var(--amber);border-color:#171512;box-shadow:-3px 3px 0 rgba(0,0,0,.5)}
+.prayer-chip.is-next dt{color:#4A3A0A}
+.prayer-chip.is-next dd{color:#171512}
+.prayer-chip__badge{
+  position:absolute;top:-12px;left:8px;background:var(--red);color:#FBF9F2;
+  font-size:.62rem;font-weight:900;padding:.1em .7em;border:2px solid #171512;
+}
+.pulse-dot{width:8px;height:8px;background:var(--red);border:2px solid #171512;flex:none;animation:pulse 1.6s infinite}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.25}}
+.prayer-foot{
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  flex-wrap:wrap;margin-top:14px;
+}
+.prayer-midnight{font-size:.8rem;font-weight:700;color:#CFE4D6}
+.prayer-midnight b{color:#F3EEE2;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.city-select{
+  appearance:none;-webkit-appearance:none;
+  background:var(--amber);color:#171512;border:2px solid #171512;
+  font-family:var(--font-fa);font-weight:900;font-size:.8rem;
+  padding:.35em 2.2em .35em .8em;cursor:pointer;
+  background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="%23171512" stroke-width="2.5"/></svg>');
+  background-repeat:no-repeat;background-position:left .6em center;
+  box-shadow:-3px 3px 0 rgba(0,0,0,.5);
+}
+.countdown-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.countdown-box{
+  background:var(--green-deep);border:2px solid #F3EEE2;padding:8px 4px;text-align:center;
+}
+.countdown-box b{
+  display:block;font-size:clamp(1.4rem,2.6vw,2rem);font-weight:900;line-height:1.25;
+  font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;
+}
+.countdown-box span{font-size:.68rem;font-weight:700;color:#B9D2C3}
+.countdown-target{font-size:.82rem;font-weight:700;color:#CFE4D6;margin-top:10px}
+.countdown-target b{color:#F3EEE2}
+
+/* ===================== برنامه‌های هفتگی ===================== */
+.jamaat-strip{
+  display:flex;align-items:center;gap:12px;flex-wrap:wrap;
+  background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-6px 6px 0 var(--shadow);padding:14px 20px;margin-bottom:30px;
+  font-weight:800;font-size:.95rem;
+}
+.jamaat-strip .icon{width:22px;height:22px;color:var(--green);flex:none}
+.jamaat-strip .tag{
+  background:var(--green);color:#F6F2E6;border:2px solid var(--line);
+  font-size:.72rem;padding:.1em .8em;font-weight:900;flex:none;
+}
+.table-wrap{border:var(--bw) solid var(--line);box-shadow:-8px 8px 0 var(--shadow);background:var(--white);overflow-x:auto}
+.schedule{width:100%;border-collapse:collapse;min-width:860px}
+.schedule th,.schedule td{border:2px solid var(--line);padding:10px 12px;text-align:center;font-size:.9rem}
+.schedule thead th{background:var(--ink);color:var(--paper);font-weight:900;font-size:.85rem}
+[data-theme="dark"] .schedule thead th{background:#0C0E09}
+.schedule tbody th{
+  background:var(--paper-2);font-weight:800;text-align:right;white-space:nowrap;font-size:.9rem;
+}
+.schedule .day-today{background:var(--amber);position:relative}
+.schedule thead .day-today::after{content:"امروز";position:absolute;top:3px;left:5px;font-size:.58rem;background:#171512;color:var(--amber);padding:0 .5em;border:1px solid #171512}
+.schedule thead th.day-today{color:#171512}
+.cell-empty{
+  background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(23,21,18,.08) 7px 13px);
+}
+[data-theme="dark"] .cell-empty{background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(240,235,220,.09) 7px 13px)}
+.cell-prog{
+  background:var(--green);color:#F6F2E6;font-weight:800;
+  border:2px solid var(--line) !important;box-shadow:inset 0 0 0 1px rgba(255,255,255,.15);
+  white-space:nowrap;
+}
+.cell-prog small{display:block;font-weight:700;font-size:.72rem;opacity:.9;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed}
+.cell-note{background:var(--paper-2);font-weight:700;font-size:.78rem;color:var(--ink-soft)}
+.schedule-legend{
+  display:flex;gap:20px;flex-wrap:wrap;margin-top:18px;font-size:.8rem;font-weight:700;color:var(--ink-soft);
+}
+.schedule-legend i{display:inline-block;width:14px;height:14px;border:2px solid var(--line);vertical-align:-2px;margin-inline-start:6px}
+.legend-today{background:var(--amber)}
+.legend-prog{background:var(--green)}
+.legend-empty{background:repeating-linear-gradient(45deg,transparent 0 4px,rgba(23,21,18,.2) 4px 8px)}
+
+/* ===================== فعالیت‌ها ===================== */
+.filter-bar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:34px}
+.filter-btn{
+  border:var(--bw) solid var(--line);background:var(--white);color:var(--ink);
+  font-weight:900;font-size:.88rem;padding:.45em 1.2em;
+  box-shadow:-4px 4px 0 var(--shadow);transition:transform .15s,box-shadow .15s,background .15s;
+}
+.filter-btn:hover{transform:translate(2px,-2px);box-shadow:-6px 6px 0 var(--shadow)}
+.filter-btn[aria-pressed="true"]{background:var(--green);color:#F6F2E6;transform:none;box-shadow:-4px 4px 0 var(--shadow)}
+.filter-count{
+  margin-inline-start:auto;font-family:var(--mono);font-weight:700;font-size:.8rem;
+  border:2px solid var(--line);padding:.25em .9em;background:var(--white);color:var(--ink-soft);
+}
+.activities-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:26px}
+.act-card{
+  background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-6px 6px 0 var(--shadow);padding:22px;
+  display:flex;flex-direction:column;gap:12px;
+  transition:transform .18s,box-shadow .18s;
+}
+.act-card:hover{transform:translate(3px,-3px);box-shadow:-9px 9px 0 var(--shadow)}
+.act-card.is-hidden{display:none}
+.act-card__top{display:flex;align-items:center;justify-content:space-between;gap:10px}
+.act-card__icon{
+  width:52px;height:52px;background:var(--green);color:#F6F2E6;
+  border:var(--bw) solid var(--line);box-shadow:-3px 3px 0 var(--shadow);
+  display:flex;align-items:center;justify-content:center;flex:none;
+}
+.act-card__icon .icon{width:26px;height:26px}
+.chip{
+  display:inline-block;border:2px solid var(--line);font-size:.72rem;
+  font-weight:900;padding:.12em .8em;white-space:nowrap;
+}
+.chip--edu{background:var(--green);color:#F6F2E6}
+.chip--cult{background:var(--amber);color:#171512}
+.chip--sport{background:var(--white);color:var(--ink)}
+.chip--jihadi{background:var(--red);color:#FBF9F2}
+.chip--media{background:var(--ink);color:var(--paper)}
+.act-card h3{font-size:1.12rem;font-weight:900;line-height:1.7}
+.act-card__date{
+  font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--ink-soft);
+  border-bottom:2px solid var(--line);padding-bottom:8px;direction:ltr;text-align:right;unicode-bidi:embed;
+}
+.act-card p{font-size:.92rem;color:var(--ink-soft)}
+.act-card__more{
+  margin-top:auto;border-top:var(--bw) dashed var(--line);padding-top:10px;
+}
+.act-card__more .act-full{
+  display:none;font-size:.9rem;color:var(--ink);border:2px solid var(--line);
+  background:var(--paper-2);padding:10px 14px;margin-bottom:10px;
+}
+.act-card__more.is-open .act-full{display:block}
+.act-card__more.is-open .act-toggle .icon{transform:rotate(45deg)}
+.act-toggle{
+  display:inline-flex;align-items:center;gap:8px;background:none;border:none;
+  font-weight:900;font-size:.85rem;color:var(--green);padding:0;
+}
+[data-theme="dark"] .act-toggle{color:var(--green-bright)}
+.act-toggle .icon{width:16px;height:16px;transition:transform .2s}
+.act-toggle:hover{text-decoration:underline}
+
+/* ===================== خاطرات ===================== */
+.memories-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.memory-card{
+  background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-7px 7px 0 var(--shadow);padding:12px;
+  transition:transform .2s,box-shadow .2s;
+}
+.memory-card:nth-child(odd){transform:rotate(-1.2deg)}
+.memory-card:nth-child(even){transform:rotate(1.1deg)}
+.memory-card:hover{transform:rotate(0) translate(3px,-3px);box-shadow:-10px 10px 0 var(--shadow);z-index:2;position:relative}
+.memory-card__art{border:2px solid var(--line);overflow:hidden;background:var(--paper-2)}
+.memory-card__art svg{width:100%;height:auto}
+.memory-card__cap{padding:12px 8px 6px}
+.memory-card__cap b{display:block;font-weight:900;font-size:1rem;line-height:1.7}
+.memory-card__cap span{font-size:.78rem;font-weight:700;color:var(--ink-soft);font-variant-numeric:tabular-nums}
+.memory-card--cta{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;
+  border-style:dashed;transform:rotate(-.6deg);text-align:center;padding:34px 22px;
+}
+.memory-card--cta:hover{transform:rotate(0) translate(3px,-3px)}
+.memory-card--cta .icon{width:52px;height:52px;color:var(--green)}
+[data-theme="dark"] .memory-card--cta .icon{color:var(--green-bright)}
+.memory-card--cta b{font-size:1.15rem;font-weight:900}
+/* ===================== رویدادها ===================== */
+.event-featured{
+  display:grid;grid-template-columns:1.15fr .85fr;gap:22px;align-items:center;
+  background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-7px 7px 0 var(--shadow);padding:24px;margin-bottom:34px;
+}
+.event-featured__info .chip{margin-bottom:12px}
+.event-featured h3{font-size:clamp(1.25rem,3vw,1.7rem);font-weight:900;line-height:1.6}
+.event-featured__meta{color:var(--ink-soft);font-weight:700;font-size:.9rem;margin-top:6px}
+.event-count{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;direction:ltr}
+.event-box{
+  background:var(--green-deep);border:2px solid var(--line);
+  padding:10px 4px;text-align:center;
+}
+.event-box b{
+  display:block;font-size:clamp(1.25rem,2.4vw,1.8rem);font-weight:900;line-height:1.3;
+  color:#F3EEE2;font-variant-numeric:tabular-nums;direction:ltr;unicode-bidi:embed;
+}
+.event-box span{font-size:.66rem;font-weight:800;color:#CFE4D6}
+.events-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:24px}
+.event-card{
+  display:grid;grid-template-columns:auto 1fr;gap:16px;align-items:start;
+  background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-6px 6px 0 var(--shadow);padding:20px;
+  transition:transform .18s,box-shadow .18s;
+}
+.event-card:hover{transform:translate(3px,-3px);box-shadow:-9px 9px 0 var(--shadow)}
+.event-card__date{
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  background:var(--green);color:#F6F2E6;border:var(--bw) solid var(--line);
+  box-shadow:-3px 3px 0 var(--shadow);min-width:84px;padding:10px 14px;
+}
+.event-card__date b{font-size:1.9rem;font-weight:900;line-height:1.2;font-variant-numeric:tabular-nums}
+.event-card__date span{font-size:.78rem;font-weight:800}
+[data-theme="dark"] .event-card__date{color:#10130E}
+.event-card__chips{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:8px}
+.event-card h3{font-size:1.02rem;font-weight:900;line-height:1.7}
+.event-card p{font-size:.88rem;color:var(--ink-soft)}
+.event-card__meta{
+  display:flex;align-items:center;gap:6px;margin-top:8px;
+  font-size:.75rem;font-weight:800;color:var(--ink-soft);
+}
+.event-card__meta .icon{width:14px;height:14px;color:var(--green);flex:none}
+[data-theme="dark"] .event-card__meta .icon{color:var(--green-bright)}
+
+/* ===================== از زبان رهروان ===================== */
+.voices-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.voice-card{
+  position:relative;background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-6px 6px 0 var(--shadow);padding:32px 22px 20px;
+  transition:transform .18s,box-shadow .18s;
+}
+.voice-card:hover{transform:translate(3px,-3px);box-shadow:-9px 9px 0 var(--shadow)}
+.voice-card__mark{
+  position:absolute;top:-22px;right:20px;width:44px;height:44px;
+  background:var(--amber);color:#171512;border:var(--bw) solid var(--line);
+  box-shadow:-3px 3px 0 var(--shadow);display:flex;align-items:center;justify-content:center;
+  font-size:2rem;font-weight:900;line-height:1;padding-top:.35em;transform:rotate(-4deg);
+}
+.voice-card p{font-size:.95rem;color:var(--ink);font-weight:500}
+.voice-card footer{
+  display:flex;align-items:center;gap:12px;margin-top:16px;
+  border-top:var(--bw) dashed var(--line);padding-top:14px;
+}
+.voice-card .avatar{
+  width:46px;height:46px;flex:none;background:var(--green);color:#F6F2E6;
+  border:var(--bw) solid var(--line);display:flex;align-items:center;justify-content:center;
+}
+.voice-card .avatar .icon{width:22px;height:22px}
+[data-theme="dark"] .voice-card .avatar{color:#10130E}
+.voice-card b{display:block;font-size:.92rem;font-weight:900;line-height:1.5}
+.voice-card footer span{font-size:.75rem;font-weight:700;color:var(--ink-soft)}
+
+/* ===================== اخبار ===================== */
+.news-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(320px,1fr));gap:26px}
+.news-card{
+  background:var(--white);border:var(--bw) solid var(--line);box-shadow:-6px 6px 0 var(--shadow);
+  padding:22px;display:flex;flex-direction:column;gap:12px;transition:transform .18s,box-shadow .18s;
+}
+.news-card:hover{transform:translate(3px,-3px);box-shadow:-9px 9px 0 var(--shadow)}
+.news-card.is-hidden{display:none}
+.news-card__meta{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
+.news-card__date{font-family:var(--mono);font-weight:700;font-size:.72rem;color:var(--ink-soft);margin-inline-start:auto;direction:ltr;unicode-bidi:embed}
+.news-card h3{font-size:1.1rem;font-weight:900;line-height:1.75}
+.news-card p{font-size:.92rem;color:var(--ink-soft)}
+.news-card__full{
+  display:none;border:2px solid var(--line);background:var(--paper-2);
+  padding:10px 14px;font-size:.9rem;color:var(--ink);
+}
+.news-card.is-open .news-card__full{display:block}
+.news-card__more{
+  margin-top:auto;display:inline-flex;align-items:center;gap:8px;background:none;border:none;
+  font-weight:900;font-size:.85rem;color:var(--green);padding:0;
+}
+[data-theme="dark"] .news-card__more{color:var(--green-bright)}
+.news-card__more .icon{width:16px;height:16px;transition:transform .2s}
+.news-card.is-open .news-card__more .icon{transform:rotate(45deg)}
+.news-card__more:hover{text-decoration:underline}
+.news-actions{display:flex;justify-content:center;margin-top:36px}
+
+/* ===================== کانال ===================== */
+.channel-grid{display:grid;grid-template-columns:.95fr 1.05fr;gap:44px;align-items:start}
+.channel-feats{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-block:26px}
+.channel-feat{
+  display:flex;align-items:center;gap:10px;background:var(--green-deep-2);
+  border:2px solid #F3EEE2;padding:12px 14px;font-weight:800;font-size:.88rem;
+}
+.channel-feat .icon{width:22px;height:22px;color:var(--amber);flex:none}
+.channel-stats{display:flex;gap:12px;flex-wrap:wrap;margin-bottom:28px}
+.chan-stat{background:var(--green-deep-2);border:2px solid #F3EEE2;padding:10px 18px;text-align:center;min-width:110px}
+.chan-stat b{display:block;font-size:1.5rem;font-weight:900;color:var(--amber);font-variant-numeric:tabular-nums}
+.chan-stat span{font-size:.75rem;font-weight:700;color:#CFE4D6}
+.channel-cta{display:flex;gap:14px;flex-wrap:wrap;align-items:center}
+.channel-handle{
+  font-family:var(--mono);font-weight:700;font-size:.8rem;direction:ltr;
+  border:2px dashed #F3EEE2;padding:.4em .9em;color:#CFE4D6;
+}
+.btn-on-dark{background:#F3EEE2;color:#0B3B2C}
+.btn-on-dark:hover{background:#FFFDF6}
+/* موکاپ فید کانال */
+.phone{
+  background:#0C0E09;border:var(--bw) solid #F3EEE2;box-shadow:-10px 10px 0 rgba(0,0,0,.55);
+  max-width:430px;margin-inline:auto;
+}
+.phone__bar{
+  display:flex;align-items:center;justify-content:space-between;
+  background:#171512;color:#B9B4A4;font-family:var(--mono);font-size:.65rem;font-weight:700;
+  padding:8px 14px;direction:ltr;border-bottom:var(--bw) solid #F3EEE2;
+}
+.phone__head{
+  display:flex;align-items:center;gap:12px;background:var(--green-deep-2);
+  border-bottom:var(--bw) solid #F3EEE2;padding:12px 16px;
+}
+.phone__avatar{
+  width:46px;height:46px;background:var(--green);border:2px solid #F3EEE2;flex:none;
+}
+.phone__ch-name{font-weight:900;font-size:.95rem;color:#F3EEE2;line-height:1.5}
+.phone__ch-sub{font-size:.7rem;font-weight:700;color:#CFE4D6}
+.phone__feed{padding:16px;display:flex;flex-direction:column;gap:14px;max-height:520px;overflow-y:auto}
+.phone__feed::-webkit-scrollbar{width:8px}
+.phone__feed::-webkit-scrollbar-thumb{background:var(--green);border:none;border-radius:0}
+.post{
+  background:var(--green-deep-2);border:2px solid rgba(243,238,226,.55);
+  max-width:88%;padding:12px 14px;position:relative;
+}
+.post--pinned{border-color:var(--amber)}
+.post__pin{
+  display:inline-flex;align-items:center;gap:5px;color:var(--amber);
+  font-size:.62rem;font-weight:900;margin-bottom:6px;
+}
+.post__pin .icon{width:11px;height:11px}
+.post p{font-size:.86rem;line-height:1.9;color:#F3EEE2;font-weight:500}
+.post__art{border:2px solid rgba(243,238,226,.5);margin-bottom:8px;overflow:hidden}
+.post__art svg{width:100%;height:auto;display:block}
+.post__poll{display:flex;flex-direction:column;gap:7px;margin-top:10px}
+.poll-opt{
+  position:relative;border:2px solid rgba(243,238,226,.6);background:transparent;
+  color:#F3EEE2;font-weight:800;font-size:.8rem;padding:.55em .9em;text-align:right;
+  overflow:hidden;transition:border-color .15s;
+}
+.poll-opt:hover{border-color:var(--amber)}
+.poll-opt__fill{
+  position:absolute;inset:0;background:var(--green);opacity:.55;
+  width:0;transition:width .8s cubic-bezier(.22,1,.36,1);z-index:0;
+}
+.poll-opt--voted{border-color:var(--amber)}
+.poll-opt--voted .poll-opt__fill{background:var(--amber);opacity:.4}
+.poll-opt__label,.poll-opt__pct{position:relative;z-index:1}
+.poll-opt__label{display:block}
+.poll-opt__pct{
+  position:absolute;left:10px;top:50%;transform:translateY(-50%);
+  font-family:var(--mono);font-weight:700;font-size:.75rem;color:#F3EEE2;
+}
+.poll-opt--voted .poll-opt__pct{color:var(--amber)}
+.poll-total{font-size:.68rem;font-weight:700;color:#CFE4D6;margin-top:6px}
+.post__foot{
+  display:flex;align-items:center;gap:14px;margin-top:8px;
+  font-size:.65rem;font-weight:700;color:#CFE4D6;
+}
+.post__foot .views{display:inline-flex;align-items:center;gap:4px}
+.post__foot .views .icon{width:12px;height:12px}
+
+/* ===================== عضویت ===================== */
+.join-grid{display:grid;grid-template-columns:1fr 1.15fr;gap:44px;align-items:start}
+.join-steps{display:flex;flex-direction:column;gap:18px}
+.join-step{
+  display:flex;gap:16px;background:var(--white);border:var(--bw) solid var(--line);
+  box-shadow:-6px 6px 0 var(--shadow);padding:18px 20px;align-items:flex-start;
+  transition:transform .18s,box-shadow .18s;
+}
+.join-step:hover{transform:translate(3px,-3px);box-shadow:-9px 9px 0 var(--shadow)}
+.join-step__num{
+  font-family:var(--mono);font-weight:700;font-size:1.3rem;
+  width:52px;height:52px;flex:none;background:var(--amber);color:#171512;
+  border:var(--bw) solid var(--line);box-shadow:-3px 3px 0 var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+}
+.join-step b{display:block;font-size:1.02rem;font-weight:900;margin-bottom:2px}
+.join-step p{font-size:.88rem;color:var(--ink-soft)}
+.join-form-card{
+  background:var(--white);border:var(--bw) solid var(--line);box-shadow:-8px 8px 0 var(--shadow);
+  padding:30px;
+}
+.field{margin-bottom:20px}
+.field label{display:block;font-weight:900;font-size:.9rem;margin-bottom:8px}
+.field .req{color:var(--red)}
+.field input,.field select,.field textarea{
+  width:100%;border:var(--bw) solid var(--line);background:var(--paper);
+  padding:.65em 1em;font-size:.95rem;font-weight:500;color:var(--ink);
+  transition:box-shadow .15s,border-color .15s;
+}
+.field input:focus,.field select:focus,.field textarea:focus{
+  outline:none;border-color:var(--green);box-shadow:-4px 4px 0 var(--shadow);
+}
+.field textarea{min-height:110px;resize:vertical}
+.field select{appearance:none;background-image:url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" width="12" height="8" viewBox="0 0 12 8"><path d="M1 1l5 5 5-5" fill="none" stroke="%23171512" stroke-width="2.5"/></svg>');background-repeat:no-repeat;background-position:left 1em center;cursor:pointer}
+.field .error-msg{
+  display:none;margin-top:8px;font-size:.78rem;font-weight:800;color:#FBF9F2;
+  background:var(--red);border:2px solid var(--line);padding:.3em .8em;width:fit-content;
+}
+.field.has-error input{border-color:var(--red);box-shadow:-4px 4px 0 rgba(206,58,42,.45)}
+.field.has-error .error-msg{display:inline-block}
+.form-note{font-size:.75rem;font-weight:700;color:var(--ink-soft);display:flex;align-items:center;gap:8px;margin-top:14px}
+.form-note .icon{width:16px;height:16px;flex:none;color:var(--green)}
+.join-success{display:none;text-align:center;padding:30px 10px}
+.join-success.is-shown{display:block}
+.join-success .big-check{
+  width:84px;height:84px;margin:0 auto 18px;background:var(--green);color:#F6F2E6;
+  border:var(--bw) solid var(--line);box-shadow:-5px 5px 0 var(--shadow);
+  display:flex;align-items:center;justify-content:center;
+}
+.join-success .big-check .icon{width:44px;height:44px}
+.join-success h3{font-size:1.35rem;font-weight:900;margin-bottom:8px}
+.join-success p{color:var(--ink-soft);font-size:.92rem;max-width:400px;margin:0 auto 8px}
+.join-success .track-code{
+  display:inline-block;font-family:var(--mono);font-weight:700;background:var(--amber);
+  border:2px solid var(--line);padding:.25em 1em;margin-top:6px;direction:ltr;
+}
+/* فرم خاطره (دایالوگ) */
+dialog.memory-dialog{
+  border:var(--bw) solid var(--line);box-shadow:-10px 10px 0 var(--shadow);
+  background:var(--white);color:var(--ink);padding:0;max-width:520px;width:calc(100% - 40px);
+}
+dialog.memory-dialog::backdrop{background:rgba(23,21,18,.6)}
+.memory-dialog__head{
+  display:flex;align-items:center;justify-content:space-between;
+  background:var(--green);color:#F6F2E6;border-bottom:var(--bw) solid var(--line);padding:14px 20px;
+}
+.memory-dialog__head b{font-weight:900;font-size:1.05rem}
+.memory-dialog__body{padding:24px}
+.memory-dialog .btn{margin-top:6px}
+
+/* ===================== سوالات متداول ===================== */
+.faq-list{display:flex;flex-direction:column;gap:16px;max-width:820px}
+.faq-item{background:var(--white);border:var(--bw) solid var(--line);box-shadow:-5px 5px 0 var(--shadow)}
+.faq-q{
+  width:100%;display:flex;align-items:center;justify-content:space-between;gap:14px;
+  background:none;border:none;padding:16px 20px;text-align:right;
+  font-weight:900;font-size:1rem;color:var(--ink);
+}
+.faq-q .icon{width:20px;height:20px;flex:none;transition:transform .25s;color:var(--green)}
+[data-theme="dark"] .faq-q .icon{color:var(--green-bright)}
+.faq-item.is-open .faq-q .icon{transform:rotate(45deg)}
+.faq-a{
+  max-height:0;overflow:hidden;transition:max-height .3s ease;
+  border-top:2px dashed transparent;
+}
+.faq-item.is-open .faq-a{border-top-color:var(--line)}
+.faq-a__inner{padding:14px 20px 18px;color:var(--ink-soft);font-size:.95rem}
+.faq-a__inner p + p{margin-top:8px}
+
+/* ===================== تماس ===================== */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:start}
+.contact-cards{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.contact-card{
+  background:var(--white);border:var(--bw) solid var(--line);box-shadow:-5px 5px 0 var(--shadow);
+  padding:20px;display:flex;flex-direction:column;gap:8px;transition:transform .18s,box-shadow .18s;
+}
+.contact-card:hover{transform:translate(2px,-2px);box-shadow:-8px 8px 0 var(--shadow)}
+.contact-card .icon-box{
+  width:46px;height:46px;background:var(--green);color:#F6F2E6;border:var(--bw) solid var(--line);
+  display:flex;align-items:center;justify-content:center;
+}
+.contact-card .icon-box .icon{width:22px;height:22px}
+.contact-card b{font-weight:900;font-size:.95rem}
+.contact-card p{font-size:.88rem;color:var(--ink-soft);font-weight:700}
+.contact-card .sample-tag{
+  font-size:.62rem;font-weight:900;color:#FBF9F2;background:var(--red);
+  border:2px solid var(--line);padding:0 .6em;width:fit-content;
+}
+.map-card{
+  background:var(--white);border:var(--bw) solid var(--line);box-shadow:-8px 8px 0 var(--shadow);
+  padding:14px;
+}
+.map-card svg{width:100%;height:auto;border:2px solid var(--line)}
+.map-card figcaption{font-size:.72rem;font-weight:700;color:var(--ink-soft);padding:10px 4px 2px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+.contact-socials{display:flex;gap:14px;margin-top:20px;flex-wrap:wrap}
+
+/* ===================== فوتر ===================== */
+.footer{background:var(--ink);color:var(--paper);border-top:var(--bw) solid var(--line)}
+[data-theme="dark"] .footer{background:#0C0E09}
+.footer__wordmark{
+  font-size:clamp(3rem,11vw,7.5rem);font-weight:900;line-height:1.3;
+  color:transparent;-webkit-text-stroke:2px var(--paper);
+  padding:34px 0 10px;text-align:center;white-space:nowrap;overflow:hidden;
+}
+.footer__main{
+  display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:36px;
+  padding-block:34px;border-top:var(--bw) solid rgba(243,238,226,.25);
+}
+.footer h4{
+  font-weight:900;font-size:.95rem;margin-bottom:14px;color:var(--amber);
+  display:inline-block;border-bottom:3px solid var(--amber);padding-bottom:2px;
+}
+.footer ul{list-style:none;display:flex;flex-direction:column;gap:8px}
+.footer ul a{font-size:.9rem;font-weight:700;color:var(--paper);opacity:.85;transition:opacity .15s,color .15s}
+.footer ul a:hover{opacity:1;color:var(--amber)}
+.footer__about p{font-size:.88rem;font-weight:500;color:inherit;opacity:.85;max-width:340px}
+.footer__about .brand{margin-bottom:14px}
+.footer__about .brand__mark{box-shadow:-4px 4px 0 rgba(0,0,0,.5)}
+.footer__about .brand__name strong{color:#F3EEE2}
+.footer__about .brand__name span{color:var(--amber)}
+.footer__bottom{
+  border-top:var(--bw) solid rgba(243,238,226,.25);
+  padding-block:20px;display:flex;align-items:center;justify-content:space-between;
+  gap:14px;flex-wrap:wrap;font-size:.8rem;font-weight:700;
+}
+.footer__bottom .demo-badge{
+  background:var(--amber);color:#171512;border:2px solid #F3EEE2;
+  font-size:.66rem;font-weight:900;padding:.1em .8em;
+}
+.footer__bottom .fa-year{font-variant-numeric:tabular-nums}
+
+/* مارکی کلمات بالای فوتر */
+.words-marquee{
+  background:var(--amber);border-top:var(--bw) solid var(--line);border-bottom:var(--bw) solid var(--line);
+  overflow:hidden;
+}
+.words-marquee__track{
+  display:flex;width:max-content;animation:ticker 36s linear infinite;
+  font-size:1.5rem;font-weight:900;color:#171512;padding-block:10px;align-items:center;
+}
+.words-marquee:hover .words-marquee__track{animation-play-state:paused}
+.words-marquee__group{display:flex;align-items:center;white-space:nowrap}
+.words-marquee__group span::after{
+  content:"";display:inline-block;width:10px;height:10px;background:#171512;
+  margin-inline:1.4em;vertical-align:middle;
+}
+
+/* ===================== توست و دکمه بالا ===================== */
+.toast-zone{position:fixed;bottom:20px;right:50%;transform:translateX(50%);z-index:3000;display:flex;flex-direction:column;gap:10px;align-items:center}
+.toast{
+  display:flex;align-items:center;gap:12px;background:var(--ink);color:var(--paper);
+  border:var(--bw) solid var(--amber);box-shadow:-5px 5px 0 rgba(0,0,0,.45);
+  padding:12px 18px;font-weight:800;font-size:.9rem;max-width:min(92vw,480px);
+  animation:toast-in .25s ease;
+}
+.toast .icon{width:20px;height:20px;color:var(--amber);flex:none}
+.toast.is-leaving{animation:toast-out .25s ease forwards}
+.toast__close{background:none;border:none;color:var(--paper);opacity:.7;padding:2px}
+.toast__close:hover{opacity:1}
+.toast__close .icon{width:16px;height:16px;color:inherit}
+@keyframes toast-in{from{transform:translateY(20px);opacity:0}to{transform:none;opacity:1}}
+@keyframes toast-out{to{transform:translateY(20px);opacity:0}}
+.back-top{
+  position:fixed;bottom:22px;left:22px;z-index:1400;
+  width:52px;height:52px;display:flex;align-items:center;justify-content:center;
+  background:var(--green);color:#F6F2E6;border:var(--bw) solid var(--line);
+  box-shadow:-5px 5px 0 var(--shadow);
+  opacity:0;visibility:hidden;transform:translateY(14px);
+  transition:opacity .25s,transform .25s,visibility .25s;
+}
+.back-top.is-shown{opacity:1;visibility:visible;transform:none}
+.back-top:hover{transform:translate(2px,-2px)}
+.back-top .icon{width:24px;height:24px}
+
+/* ===================== انیمیشن ورود ===================== */
+.reveal{opacity:0;transform:translateY(26px);transition:opacity .6s ease,transform .6s ease}
+.reveal.in{opacity:1;transform:none}
+.reveal:nth-child(2){transition-delay:.08s}
+.reveal:nth-child(3){transition-delay:.16s}
+
+/* ===================== ریسپانسیو ===================== */
+@media (max-width:1080px){
+  .hero__grid{grid-template-columns:1fr;min-height:0;padding-block:48px}
+  .hero__art{order:-1}
+  .hero__emblem{width:min(220px,50%)}
+  .live-grid{grid-template-columns:1fr 1fr}
+  .live-block--count{grid-column:1/-1}
+  .channel-grid{grid-template-columns:1fr}
+  .join-grid{grid-template-columns:1fr}
+  .contact-grid{grid-template-columns:1fr}
+  .memories-grid{grid-template-columns:repeat(2,1fr)}
+  .event-featured{grid-template-columns:1fr}
+  .voices-grid{grid-template-columns:repeat(2,1fr)}
+}
+@media (max-width:860px){
+  .nav-toggle{display:inline-flex}
+  .main-nav{
+    display:none;position:absolute;top:100%;right:0;left:0;
+    background:var(--paper);border-bottom:var(--bw) solid var(--line);
+    flex-direction:column;align-items:stretch;padding:14px 20px 20px;gap:6px;
+    box-shadow:0 12px 0 rgba(23,21,18,.18);
+    max-height:calc(100vh - 76px);overflow-y:auto;
+  }
+  .main-nav.is-open{display:flex}
+  .main-nav a{border:var(--bw) solid var(--line);background:var(--white);padding:.7em 1em;text-align:center}
+  .main-nav a[aria-current="true"]{box-shadow:none}
+  .header-actions{gap:8px}
+  .sec-index{display:none}
+  .footer__main{grid-template-columns:1fr;gap:28px}
+  .footer__wordmark{white-space:normal}
+}
+@media (max-width:640px){
+  .container{padding-inline:16px}
+  .section{padding-block:52px}
+  .hero__stats{grid-template-columns:repeat(2,1fr)}
+  .hero__stat:nth-child(2){border-left:none;border-bottom:var(--bw) solid var(--line)}
+  .hero__stat:nth-child(1),.hero__stat:nth-child(2){border-bottom:var(--bw) solid var(--line)}
+  .live-grid{grid-template-columns:1fr}
+  .prayer-grid{grid-template-columns:repeat(3,1fr)}
+  .memories-grid{grid-template-columns:1fr}
+  .voices-grid{grid-template-columns:1fr}
+  .channel-feats{grid-template-columns:1fr}
+  .contact-cards{grid-template-columns:1fr}
+  .filter-count{display:none}
+  .hero__kicker-row .mono-tag{display:none}
+  .ticker__label span{display:none}
+  .header-actions .btn-join-desk{display:none}
+  .words-marquee__track{font-size:1.1rem}
+  .sticker--3{display:none}
+}
+
+/* ===================== گردی ملایم گوشه‌ها ===================== */
+.btn,.icon-btn,.filter-btn,.chip,.kicker,.sticker,.city-select,.error-msg,.sample-tag,.demo-badge,.mono-tag,.poll-opt,.post,.toast,.prayer-chip,.countdown-box,.event-box,.voice-card__mark,.back-top,.hero h1 mark,.phone__avatar,.brand__mark,.map-card svg{border-radius:var(--r-sm)}
+.act-card,.news-card,.memory-card,.join-step,.join-form-card,.contact-card,.map-card,.faq-item,.chan-stat,.channel-feat,.live-block,.jamaat-strip,.table-wrap,.hero__stats,.hero__quote,.act-card__more .act-full,.news-card__full,.join-step__num,.act-card__icon,.icon-box,.big-check,.event-card,.event-card__date,.event-featured,.voice-card,.memory-card--cta,.field input,.field select,.field textarea{border-radius:var(--r-md)}
+.phone,dialog.memory-dialog{border-radius:var(--r-lg)}
+.brand__mark,.phone__avatar,.map-card svg{overflow:hidden}
+.memory-card__art,.post__art{border-radius:var(--r-sm)}
+::-webkit-scrollbar-thumb{border-radius:var(--r-sm)}
+
+/* ===================== اصلاحات کنتراست حالت تاریک ===================== */
+[data-theme="dark"] .schedule thead th{background:#0C0E09;color:#F0EBDC}
+[data-theme="dark"] .footer{color:#F0EBDC}
+[data-theme="dark"] .footer ul a{color:#F0EBDC}
+[data-theme="dark"] .footer__wordmark{-webkit-text-stroke:2px #F0EBDC}
+[data-theme="dark"] .footer__about .brand__name strong{color:#F0EBDC}
+[data-theme="dark"] .footer__bottom{color:#F0EBDC}
+[data-theme="dark"] .footer__bottom .mono{color:#CFE4C6}
+[data-theme="dark"] .back-top{color:#10130E}
+[data-theme="dark"] .main-nav a[aria-current="true"]{color:#10130E}
+[data-theme="dark"] .filter-btn[aria-pressed="true"]{color:#10130E}
+[data-theme="dark"] .cell-prog{color:#10130E}
+[data-theme="dark"] .chip--edu{color:#10130E}
+[data-theme="dark"] .contact-card .icon-box{color:#10130E}
+[data-theme="dark"] .act-card__icon{color:#10130E}
+[data-theme="dark"] .join-success .big-check{color:#10130E}
+[data-theme="dark"] .memory-dialog__head{color:#10130E}
+[data-theme="dark"] .jamaat-strip .tag{color:#10130E}
+[data-theme="dark"] .cell-empty{background:repeating-linear-gradient(45deg,transparent 0 7px,rgba(240,235,220,.13) 7px 13px)}
+
+/* ===================== کاهش حرکت ===================== */
+@media (prefers-reduced-motion:reduce){
+  .ticker__track,.words-marquee__track{animation:none}
+  .ticker__viewport{overflow-x:auto}
+  .ticker__track{width:auto}
+  .ticker__group + .ticker__group{display:none}
+  .reveal{opacity:1;transform:none;transition:none}
+  .pulse-dot{animation:none}
+  *{transition-duration:.01ms !important}
+}
+</style>
+</head>
+<body>
+<!-- ===== اسپرایت آیکون‌ها ===== -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="i-megaphone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 10v4l11 5V5L3 10z"/><path d="M14 8a4 4 0 0 1 0 8" /><path d="M17 6a8 8 0 0 1 0 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4.2"/><path d="M12 2v3M12 19v3M2 12h3M19 12h3M4.5 4.5l2 2M17.5 17.5l2 2M19.5 4.5l-2 2M6.5 17.5l-2 2"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20.5 13.5A8.5 8.5 0 1 1 10.5 3.5a7 7 0 0 0 10 10z"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M3 6h18M3 12h18M3 18h18"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M5 5l14 14M19 5L5 19"/></symbol>
+    <symbol id="i-up" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 20V5M5 12l7-7 7 7"/></symbol>
+    <symbol id="i-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6"><path d="M12 5v14M5 12h14"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8"><path d="M4 12.5l5 5L20 6.5"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="9" cy="8" r="3.2"/><path d="M3.5 20c0-3.2 2.4-5.5 5.5-5.5s5.5 2.3 5.5 5.5"/><circle cx="17" cy="9.5" r="2.3"/><path d="M16 14.7c2.7.2 4.5 2.3 4.5 5.3"/></symbol>
+    <symbol id="i-book" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M5 4.5A2.5 2.5 0 0 1 7.5 2H19v17H7.5A2.5 2.5 0 0 0 5 21.5z"/><path d="M5 19.5V4.5M10 7h5"/></symbol>
+    <symbol id="i-dumbbell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 8v8M17 8v8M3.5 10v4M20.5 10v4M7 12h10"/></symbol>
+    <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="3" width="6" height="11"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3M8.5 21h7"/></symbol>
+    <symbol id="i-heart" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20.5S3.5 15.4 2.5 10A4.8 4.8 0 0 1 12 6.3 4.8 4.8 0 0 1 21.5 10c-1 5.4-9.5 10.5-9.5 10.5z"/></symbol>
+    <symbol id="i-camera" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M3 8h3l2-3h8l2 3h3v12H3z"/><circle cx="12" cy="13" r="3.6"/></symbol>
+    <symbol id="i-trophy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M7 4h10v6a5 5 0 0 1-10 0z"/><path d="M7 5H4v2a3 3 0 0 0 3 3M17 5h3v2a3 3 0 0 1-3 3M12 15v3M8 21h8M9.5 18h5"/></symbol>
+    <symbol id="i-mountain" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 20L9 6.5l4.5 8 2-3.5L22 20z"/><circle cx="18" cy="4.5" r="1.8"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 21.5s-7.5-6.5-7.5-12A7.5 7.5 0 0 1 12 2a7.5 7.5 0 0 1 7.5 7.5c0 5.5-7.5 12-7.5 12z"/><circle cx="12" cy="9.5" r="2.6"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M21.5 16.9v3a2 2 0 0 1-2.2 2A19.7 19.7 0 0 1 2.4 4.2 2 2 0 0 1 4.4 2h3a2 2 0 0 1 2 1.7c.1.9.3 1.9.6 2.8a2 2 0 0 1-.4 2.1L8 10a16 16 0 0 0 6 6l1.4-1.3a2 2 0 0 1 2.1-.4c.9.3 1.9.5 2.8.6a2 2 0 0 1 2 2z"/></symbol>
+    <symbol id="i-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3.5 3.5"/></symbol>
+    <symbol id="i-calendar" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="16"/><path d="M8 3v4M16 3v4M3 10h18"/></symbol>
+    <symbol id="i-copy" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="9" y="9" width="12" height="12"/><path d="M5 15H3V3h12v2"/></symbol>
+    <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M22 2L11 13M22 2l-7 20-4-9-9-4z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 2l8 3.5V12c0 5-3.5 8.5-8 10-4.5-1.5-8-5-8-10V5.5z"/><path d="M8.5 11.5l2.5 2.5 4.5-4.5"/></symbol>
+    <symbol id="i-poll" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M5 20v-8M11 20V5M17 20v-6M2 20h20"/></symbol>
+    <symbol id="i-eye" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M2 12s4-7 10-7 10 7 10 7-4 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></symbol>
+    <symbol id="i-dome" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M4 21h16M6 21v-8a6 6 0 0 1 12 0v8"/><path d="M12 2v3M10.4 3.5h3.2M9 21v-4a3 3 0 0 1 6 0v4"/></symbol>
+    <symbol id="i-star" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.6 7.1.6-5.4 4.7 1.6 7-6.2-3.7-6.2 3.7 1.6-7L2 9.2l7.1-.6z"/></symbol>
+    <symbol id="i-music" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 18V5.5l11-2v12"/><circle cx="6.5" cy="18" r="2.5"/><circle cx="17.5" cy="15.5" r="2.5"/></symbol>
+    <symbol id="i-at" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><circle cx="12" cy="12" r="4"/><path d="M16 12v1.5a2.5 2.5 0 0 0 5 0V12a9 9 0 1 0-3.5 7.1"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><rect x="3" y="5" width="18" height="14"/><path d="M3 7l9 6 9-6"/></symbol>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
+<div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+<!-- ===== تیکر اطلاعیه‌ها ===== -->
+<div class="ticker" role="region" aria-label="اطلاعیه‌های سریع پایگاه">
+  <div class="ticker__label">
+    <svg class="icon"><use href="#i-megaphone"/></svg>
+    <span>اطلاعیه‌ها</span>
+  </div>
+  <div class="ticker__viewport">
+    <div class="ticker__track">
+      <div class="ticker__group">
+        <span class="ticker__item">ثبت‌نام دوره‌ی «مبانی بصیرت» آغاز شد؛ ظرفیت محدود</span>
+        <span class="ticker__item">اردوی ماهانه، پنجشنبه‌ی آخر آذر — هماهنگی نهایی با مسئول اردو</span>
+        <span class="ticker__item">نماز جماعت صبح، هر روز ساعت ۶:۳۵ در مصلای پایگاه</span>
+        <span class="ticker__item">مسابقه‌ی عکس و مستند «نگاه بسیجی» — مهلت ارسال آثار تا ۳۰ آذر</span>
+        <span class="ticker__item">تازه‌ترین خبرهای پایگاه، اول از کانال رسمی منتشر می‌شود</span>
+      </div>
+      <div class="ticker__group" aria-hidden="true">
+        <span class="ticker__item">ثبت‌نام دوره‌ی «مبانی بصیرت» آغاز شد؛ ظرفیت محدود</span>
+        <span class="ticker__item">اردوی ماهانه، پنجشنبه‌ی آخر آذر — هماهنگی نهایی با مسئول اردو</span>
+        <span class="ticker__item">نماز جماعت صبح، هر روز ساعت ۶:۳۵ در مصلای پایگاه</span>
+        <span class="ticker__item">مسابقه‌ی عکس و مستند «نگاه بسیجی» — مهلت ارسال آثار تا ۳۰ آذر</span>
+        <span class="ticker__item">تازه‌ترین خبرهای پایگاه، اول از کانال رسمی منتشر می‌شود</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ===== هدر ===== -->
+<header class="site-header" id="siteHeader">
+  <div class="container header-inner">
+    <a class="brand" href="#home" aria-label="رهروان شهدا — صفحه‌ی اصلی">
+      <svg class="brand__mark" viewBox="0 0 100 100" role="img" aria-hidden="true">
+        <rect width="100" height="100" rx="14" fill="#0E5A41"/>
+        <path d="M50 6l3.4 8.6L62 18l-8.6 3.4L50 30l-3.4-8.6L38 18l8.6-3.4z" fill="#F2A71B"/>
+        <path d="M27 84V54a23 23 0 0 1 46 0v30" fill="none" stroke="#F3EEE2" stroke-width="7"/>
+        <path d="M40 84V74a10 10 0 0 1 20 0v10" fill="none" stroke="#F3EEE2" stroke-width="5"/>
+        <rect x="18" y="84" width="64" height="7" fill="#F3EEE2"/>
+      </svg>
+      <span class="brand__name">
+        <strong>رهروان شهدا</strong>
+        <span>پایگاه مقاومت بسیج</span>
+      </span>
+    </a>
+    <nav class="main-nav" id="mainNav" aria-label="منوی اصلی">
+      <a href="#home" aria-current="true">خانه</a>
+      <a href="#programs">برنامه‌ها</a>
+      <a href="#activities">فعالیت‌ها</a>
+      <a href="#memories">خاطرات</a>
+      <a href="#events">رویدادها</a>
+      <a href="#news">اخبار</a>
+      <a href="#channel">رسانه</a>
+      <a href="#contact">تماس با ما</a>
+    </nav>
+    <div class="header-actions">
+      <button type="button" class="icon-btn theme-toggle" id="themeToggle" aria-label="تغییر حالت روشن و تاریک" aria-pressed="false">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="btn btn-primary btn-sm btn-join-desk" href="#join">عضویت</a>
+      <button type="button" class="icon-btn nav-toggle" id="navToggle" aria-label="باز و بسته کردن منو" aria-expanded="false" aria-controls="mainNav">
+        <svg class="icon icon-menu"><use href="#i-menu"/></svg>
+        <svg class="icon icon-close" style="display:none"><use href="#i-x"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+<main id="main">
+
+<!-- ===== هیرو ===== -->
+<section class="hero" id="home" aria-label="معرفی پایگاه">
+  <div class="container hero__grid">
+    <div class="hero__text">
+      <div class="hero__kicker-row">
+        <span class="kicker">پایگاه مقاومت بسیج رهروان شهدا</span>
+        <span class="mono-tag">EST. 1392</span>
+      </div>
+      <h1>ما رهروانِ <mark>شهدا</mark>یم؛<br>ایستاده‌ایم و <span class="green">می‌ایستیم</span></h1>
+      <p class="hero__sub">پایگاه رهروان شهدا خانه‌ی جوان‌هایی است که مدرسه‌شان ایثار است؛ از نمازِ سحر و حلقه‌ی قرآن تا ورزش، رسانه و خدمتِ مردمی — همه کنار هم، برای هم.</p>
+      <div class="hero__cta">
+        <a class="btn btn-primary btn-lg" href="#join">عضویت در پایگاه</a>
+        <a class="btn btn-lg" href="#channel">
+          <svg class="icon"><use href="#i-at"/></svg>
+          کانال پایگاه
+        </a>
+      </div>
+      <blockquote class="hero__quote">
+        <p>«بسیج، دانشگاه شجاعت و مروت و ایثار است.»</p>
+        <cite>— امام خمینی (ره)</cite>
+      </blockquote>
+      <div class="hero__stats" id="heroStats">
+        <div class="hero__stat"><b data-count="12" data-suffix="+">۰</b><span>سال فعالیت</span></div>
+        <div class="hero__stat"><b data-count="48">۰</b><span>اردوی برگزارشده</span></div>
+        <div class="hero__stat"><b data-count="12">۰</b><span>برنامه‌ی هفتگی</span></div>
+        <div class="hero__stat"><b data-count="350" data-suffix="+">۰</b><span>رهروی فعال</span></div>
+      </div>
+    </div>
+    <div class="hero__art" aria-hidden="true">
+      <span class="sticker sticker--1">از سال ۱۳۹۲</span>
+      <span class="sticker sticker--2">همیشه آماده</span>
+      <span class="sticker sticker--3">محله، سنگر است</span>
+      <svg class="hero__emblem" viewBox="0 0 200 220">
+        <rect x="8" y="8" width="184" height="204" rx="18" fill="#0E5A41" stroke="#171512" stroke-width="6"/>
+        <path d="M100 22l6 17 17 6-17 6-6 17-6-17-17-6 17-6z" fill="#F2A71B" stroke="#171512" stroke-width="3"/>
+        <path d="M45 178V102a55 55 0 0 1 110 0v76" fill="none" stroke="#F3EEE2" stroke-width="10"/>
+        <path d="M76 178v-26a24 24 0 0 1 48 0v26" fill="none" stroke="#F3EEE2" stroke-width="7"/>
+        <rect x="28" y="178" width="144" height="14" fill="#F3EEE2"/>
+        <path d="M55 178v-30M145 178v-30" stroke="#F3EEE2" stroke-width="7"/>
+      </svg>
+    </div>
+  </div>
+</section>
+
+<!-- ===== نوار زنده ===== -->
+<section class="live-strip" aria-label="ساعت، تاریخ، اوقات شرعی و شمارش معکوس">
+  <div class="container live-grid">
+    <div class="live-block">
+      <div class="live-block__title"><svg class="icon"><use href="#i-clock"/></svg> ساعت زنده — تهران</div>
+      <div class="live-clock" id="liveClock">--:--:--</div>
+      <div class="live-date" id="liveDate">در حال دریافت…</div>
+    </div>
+    <div class="live-block">
+      <div class="live-block__title">
+        <svg class="icon"><use href="#i-dome"/></svg> اوقات شرعی
+        <select class="city-select" id="citySelect" aria-label="انتخاب شهر برای اوقات شرعی"></select>
+      </div>
+      <dl class="prayer-grid" id="prayerGrid">
+        <div class="prayer-chip"><dt>اذان صبح</dt><dd>---</dd></div>
+        <div class="prayer-chip"><dt>طلوع آفتاب</dt><dd>---</dd></div>
+        <div class="prayer-chip"><dt>اذان ظهر</dt><dd>---</dd></div>
+        <div class="prayer-chip"><dt>اذان عصر</dt><dd>---</dd></div>
+        <div class="prayer-chip"><dt>اذان مغرب</dt><dd>---</dd></div>
+        <div class="prayer-chip"><dt>اذان عشا</dt><dd>---</dd></div>
+      </dl>
+      <div class="prayer-foot">
+        <span class="prayer-midnight">نیمه‌شب شرعی: <b id="midnightTime">--:--</b></span>
+        <span class="prayer-midnight">به وقت رسمی ایران</span>
+      </div>
+    </div>
+    <div class="live-block live-block--count">
+      <div class="live-block__title">
+        <span class="pulse-dot" aria-hidden="true"></span>
+        شمارش معکوس تا نماز جمعه
+      </div>
+      <div class="countdown-grid" id="countdownGrid" dir="ltr">
+        <div class="countdown-box"><b id="cdD">--</b><span>روز</span></div>
+        <div class="countdown-box"><b id="cdH">--</b><span>ساعت</span></div>
+        <div class="countdown-box"><b id="cdM">--</b><span>دقیقه</span></div>
+        <div class="countdown-box"><b id="cdS">--</b><span>ثانیه</span></div>
+      </div>
+      <p class="countdown-target">جمعه ساعت <b>۱۲:۰۰</b> — جماعت محله، به میزبانی پایگاه</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== برنامه‌های هفتگی ===== -->
+<section class="section" id="programs" aria-labelledby="programsTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">برنامه‌های هفتگی</span>
+        <h2 class="sec-title" id="programsTitle">ساعت‌به‌ساعت، <span class="green">با پایگاه</span></h2>
+        <p class="sec-note">برنامه‌های ثابت هفتگی پایگاه در جدول زیر آمده است؛ تغییرات و برنامه‌های ویژه، از کانال رسمی پایگاه اعلام می‌شود.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">01</span>
+    </div>
+    <div class="jamaat-strip reveal">
+      <svg class="icon"><use href="#i-dome"/></svg>
+      <span class="tag">دائمی</span>
+      نماز جماعت: صبح ۶:۳۵ · ظهر ۱۲:۱۵ · مغرب به وقت اذان — عمومی و آزاد
+    </div>
+    <div class="table-wrap reveal">
+      <table class="schedule" id="scheduleTable">
+        <thead>
+          <tr>
+            <th scope="col">برنامه</th>
+            <th scope="col" data-day="sat">شنبه</th>
+            <th scope="col" data-day="sun">یکشنبه</th>
+            <th scope="col" data-day="mon">دوشنبه</th>
+            <th scope="col" data-day="tue">سه‌شنبه</th>
+            <th scope="col" data-day="wed">چهارشنبه</th>
+            <th scope="col" data-day="thu">پنجشنبه</th>
+            <th scope="col" data-day="fri">جمعه</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <th scope="row">تفسیر قرآن</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-prog">تفسیر قرآن<small>17:00</small></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">حلقه‌ی صالحین</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td>
+            <td class="cell-prog">حلقه‌ی صالحین<small>18:00</small></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">آموزش سرود و دف</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-prog">سرود و دف<small>16:00</small></td>
+            <td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">ورزش پایی</th>
+            <td class="cell-prog">ورزش پایی<small>17:00</small></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">جلسه‌ی شورای پایگاه</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-prog">شورای پایگاه<small>18:00</small></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">اردوی ماهانه</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-note">پنجشنبه‌ی آخر هر ماه</td>
+            <td class="cell-empty"></td>
+          </tr>
+          <tr>
+            <th scope="row">نماز جمعه</th>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-empty"></td><td class="cell-empty"></td><td class="cell-empty"></td>
+            <td class="cell-prog">جماعت محله<small>12:00</small></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="schedule-legend reveal">
+      <span><i class="legend-today" aria-hidden="true"></i> امروز</span>
+      <span><i class="legend-prog" aria-hidden="true"></i> برنامه دارد</span>
+      <span><i class="legend-empty" aria-hidden="true"></i> بدون برنامه</span>
+    </div>
+  </div>
+</section>
+
+<!-- ===== فعالیت‌ها ===== -->
+<section class="section section--tint" id="activities" aria-labelledby="activitiesTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">روایت تلاش‌های ما</span>
+        <h2 class="sec-title" id="activitiesTitle">آخرین <span class="green">فعالیت‌های</span> پایگاه</h2>
+        <p class="sec-note">گزارش فعالیت‌های پایگاه در این بخش منتشر می‌شود؛ از کلاس و حسینیه تا کوهستان و کوچه‌های محله.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">02</span>
+    </div>
+    <div class="filter-bar reveal" role="group" aria-label="فیلتر فعالیت‌ها بر اساس دسته">
+      <button type="button" class="filter-btn" data-filter="all" aria-pressed="true">همه</button>
+      <button type="button" class="filter-btn" data-filter="edu" aria-pressed="false">آموزشی</button>
+      <button type="button" class="filter-btn" data-filter="cult" aria-pressed="false">فرهنگی</button>
+      <button type="button" class="filter-btn" data-filter="sport" aria-pressed="false">ورزشی</button>
+      <button type="button" class="filter-btn" data-filter="jihadi" aria-pressed="false">جهادی</button>
+      <button type="button" class="filter-btn" data-filter="media" aria-pressed="false">رسانه‌ای</button>
+      <span class="filter-count" id="filterCount">8 REPORTS</span>
+    </div>
+    <div class="activities-grid" id="activitiesGrid">
+      <!-- کارت‌ها با جاوااسکریپت ساخته می‌شوند -->
+    </div>
+  </div>
+</section>
+<!-- ===== خاطرات ===== -->
+<section class="section" id="memories" aria-labelledby="memoriesTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">لحظه‌های ماندگار</span>
+        <h2 class="sec-title" id="memoriesTitle">خاطرات و <span class="green">برنامه‌های ویژه</span></h2>
+        <p class="sec-note">از اردوهای تربیتی تا مسابقات و برنامه‌های فرهنگی؛ لحظه‌هایی که در قاب می‌مانند و از دلِ آنها برای همیشه می‌مانیم.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">03</span>
+    </div>
+    <div class="memories-grid">
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی اردوی کوهستان">
+            <rect width="300" height="200" fill="#0E5A41"/>
+            <rect x="0" y="150" width="300" height="50" fill="#0B3B2C"/>
+            <path d="M30 150L110 40l60 110z" fill="#F3EEE2" stroke="#171512" stroke-width="4"/>
+            <path d="M140 150L220 70l70 80z" fill="#0B3B2C" stroke="#F3EEE2" stroke-width="4"/>
+            <rect x="238" y="26" width="34" height="34" fill="#F2A71B" stroke="#171512" stroke-width="4"/>
+            <path d="M110 40l26 46h-52z" fill="#F3EEE2"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>اردوی کوهستان «مسیر نور»</b><span>آبان ۱۴۰۵</span></figcaption>
+      </figure>
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی جام فوتسال شهدا">
+            <rect width="300" height="200" fill="#F2A71B"/>
+            <circle cx="150" cy="105" r="62" fill="#F3EEE2" stroke="#171512" stroke-width="5"/>
+            <path d="M150 70l28 20-10 32h-36l-10-32z" fill="#171512"/>
+            <path d="M150 43v27M122 90l-34-14M178 90l34-14M132 122l-20 40M168 122l20 40" stroke="#171512" stroke-width="5" fill="none"/>
+            <rect x="40" y="150" width="70" height="10" fill="#171512"/>
+            <rect x="190" y="150" width="70" height="10" fill="#171512"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>جام فوتسال شهدا</b><span>آذر ۱۴۰۵</span></figcaption>
+      </figure>
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی شب‌های مدیحه در حسینیه پایگاه">
+            <rect width="300" height="200" fill="#0B3B2C"/>
+            <path d="M95 160V110a55 55 0 0 1 110 0v50" fill="none" stroke="#F2A71B" stroke-width="8"/>
+            <rect x="70" y="160" width="160" height="10" fill="#F3EEE2"/>
+            <path d="M150 42l3 8 8 3-8 3-3 8-3-8-8-3 8-3z" fill="#F3EEE2"/>
+            <path d="M60 60l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#F2A71B"/>
+            <path d="M240 50l2.5 6 6 2.5-6 2.5-2.5 6-2.5-6-6-2.5 6-2.5z" fill="#F2A71B"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>شب‌های مدیحه، حسینیه‌ی پایگاه</b><span>هر هفته</span></figcaption>
+      </figure>
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی کارگاه رسانه پایگاه">
+            <rect width="300" height="200" fill="#F3EEE2"/>
+            <rect x="55" y="55" width="190" height="105" fill="#0E5A41" stroke="#171512" stroke-width="5"/>
+            <circle cx="150" cy="108" r="34" fill="#F3EEE2" stroke="#171512" stroke-width="5"/>
+            <circle cx="150" cy="108" r="12" fill="#CE3A2A" stroke="#171512" stroke-width="4"/>
+            <rect x="105" y="42" width="40" height="18" fill="#171512"/>
+            <rect x="155" y="42" width="40" height="18" fill="#171512"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>کارگاه رسانه «قلم برای سنگر»</b><span>آذر ۱۴۰۵</span></figcaption>
+      </figure>
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی جهاد خدمت مردمی">
+            <rect width="300" height="200" fill="#CE3A2A"/>
+            <path d="M150 168S72 120 62 79a44 44 0 0 1 88-18 44 44 0 0 1 88 18c-10 41-88 89-88 89z" fill="#F3EEE2" stroke="#171512" stroke-width="5"/>
+            <rect x="118" y="88" width="18" height="26" fill="#0E5A41"/>
+            <rect x="164" y="88" width="18" height="26" fill="#0E5A41"/>
+            <path d="M104 140h92" stroke="#171512" stroke-width="5"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>جهاد خدمت مردمی محله</b><span>آذر ۱۴۰۵</span></figcaption>
+      </figure>
+      <figure class="memory-card reveal">
+        <div class="memory-card__art">
+          <svg viewBox="0 0 300 200" role="img" aria-label="نقاشی هندسی کلاس قرآن پایگاه">
+            <rect width="300" height="200" fill="#F2A71B"/>
+            <path d="M150 55c-18-16-48-20-72-14v104c24-6 54-2 72 14 18-16 48-20 72-14V41c-24-6-54-2-72 14z" fill="#F3EEE2" stroke="#171512" stroke-width="5"/>
+            <path d="M150 55v104" stroke="#171512" stroke-width="5"/>
+            <path d="M92 74h36M92 94h36M92 114h36M172 74h36M172 94h36M172 114h36" stroke="#0E5A41" stroke-width="5"/>
+          </svg>
+        </div>
+        <figcaption class="memory-card__cap"><b>کلاس قرآن پایگاه</b><span>سه‌شنبه‌ها</span></figcaption>
+      </figure>
+      <div class="memory-card memory-card--cta reveal">
+        <svg class="icon"><use href="#i-plus"/></svg>
+        <b>خاطره‌ای از پایگاه دارید؟</b>
+        <p class="sec-note" style="text-align:center">خاطره‌ی خودتان از برنامه‌های پایگاه را بنویسید تا در «لحظه‌های ماندگار» منتشر شود.</p>
+        <button type="button" class="btn btn-primary" id="openMemoryDialog">ثبت خاطره</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== رویدادها ===== -->
+<section class="section section--tint" id="events" aria-labelledby="eventsTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">تقویم پایگاه</span>
+        <h2 class="sec-title" id="eventsTitle">رویدادها و <span class="green">مناسبت‌های پیش رو</span></h2>
+        <p class="sec-note">از جشن یلدا تا دهه‌ی فجر؛ رویدادهای پیشِ روی پایگاه در یک نگاه. نزدیک‌ترین رویداد، بالای همین بخش دارد تیک‌تاک می‌کند.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">04</span>
+    </div>
+    <div class="event-featured reveal" id="eventFeatured">
+      <div class="event-featured__info">
+        <span class="chip chip--cult">نزدیک‌ترین رویداد</span>
+        <h3 id="evFeatTitle">جشن شب یلدای پایگاه</h3>
+        <p class="event-featured__meta" id="evFeatMeta">شامگاه ۳۰ آذر ۱۴۰۵ · حسینیه‌ی پایگاه · عمومی و آزاد</p>
+      </div>
+      <div class="event-count" id="eventCount" aria-label="شمارش معکوس نزدیک‌ترین رویداد" dir="ltr">
+        <div class="event-box"><b id="evD">--</b><span>روز</span></div>
+        <div class="event-box"><b id="evH">--</b><span>ساعت</span></div>
+        <div class="event-box"><b id="evM">--</b><span>دقیقه</span></div>
+        <div class="event-box"><b id="evS">--</b><span>ثانیه</span></div>
+      </div>
+    </div>
+    <div class="events-grid">
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۳۰</b><span>آذر</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">فرهنگی</span><span class="chip chip--edu">عمومی</span></div>
+          <h3>جشن شب یلدای پایگاه</h3>
+          <p>اجرای گروه سرود، مسابقه‌ی کتاب‌خوانی و پذیرایی شامگاهی؛ دوشنبه ۳۰ آذر از ساعت ۱۷.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-pin"/></svg> حسینیه‌ی پایگاه</p>
+        </div>
+      </article>
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۳۰</b><span>آذر</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">رسانه‌ای</span><span class="chip chip--edu">ثبت‌نام باز</span></div>
+          <h3>مهلت مسابقه‌ی «نگاه بسیجی»</h3>
+          <p>آخرین مهلت ارسال عکس و مستند با موضوع «محله از نگاه رهروان»؛ آثار برگزیده در جشن یلدا معرفی می‌شوند.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-clock"/></svg> تا نیمه‌شب ۳۰ آذر</p>
+        </div>
+      </article>
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۵</b><span>اسفند</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">معارفی</span><span class="chip chip--edu">ثبت‌نام باز</span></div>
+          <h3>اردوی زیارتی عتبات عالیات</h3>
+          <p>سفر سه‌روزه‌ی زیارتی ویژه‌ی اعضا و خانواده‌ها؛ اولویت با اعضای فعال پایگاه است.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-pin"/></svg> ثبت‌نام تا پایان دی‌ماه</p>
+        </div>
+      </article>
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۱۲</b><span>بهمن</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">فرهنگی</span><span class="chip chip--cult">به‌زودی</span></div>
+          <h3>آغاز دهه‌ی فجر</h3>
+          <p>ده روز برنامه؛ از مسابقه‌ی فرهنگی و کتاب‌خوانی تا جشن خانوادگی پایگاه.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-calendar"/></svg> برنامه‌ی کامل به‌زودی</p>
+        </div>
+      </article>
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۲۲</b><span>بهمن</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">فرهنگی</span><span class="chip chip--cult">به‌زودی</span></div>
+          <h3>گرامیداشت پیروزی انقلاب اسلامی</h3>
+          <p>حضور در راهپیمایی محله و جشن پایگاه پس از آن؛ عمومی و خانوادگی.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-users"/></svg> همگانی</p>
+        </div>
+      </article>
+      <article class="event-card reveal">
+        <div class="event-card__date"><b>۱</b><span>فروردین</span></div>
+        <div class="event-card__body">
+          <div class="event-card__chips"><span class="chip chip--sport">عمومی</span><span class="chip chip--cult">به‌زودی</span></div>
+          <h3>جشن نوروز ۱۴۰۶ پایگاه</h3>
+          <p>سفره‌ی هفت‌سین جمعی، برنامه‌ی کودکان و گشایش سال نو در محله.</p>
+          <p class="event-card__meta"><svg class="icon"><use href="#i-pin"/></svg> پایگاه و کوچه‌های محله</p>
+        </div>
+      </article>
+    </div>
+  </div>
+</section>
+
+<!-- ===== اخبار ===== -->
+<section class="section" id="news" aria-labelledby="newsTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">تازه‌ترین‌ها از پایگاه</span>
+        <h2 class="sec-title" id="newsTitle">اخبار و <span class="green">اطلاعیه‌ها</span></h2>
+        <p class="sec-note">هر خبر و اطلاعیه‌ی پایگاه، اینجا و در کانال رسمی منتشر می‌شود؛ برای اطلاع فوری، کانال را دنبال کنید.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">05</span>
+    </div>
+    <div class="news-grid" id="newsGrid">
+      <!-- کارت‌های خبر با جاوااسکریپت ساخته می‌شوند -->
+    </div>
+    <div class="news-actions reveal">
+      <button type="button" class="btn" id="newsMoreBtn">نمایش اخبار بیشتر</button>
+    </div>
+  </div>
+</section>
+
+<!-- ===== کانال پایگاه ===== -->
+<section class="section section--dark" id="channel" aria-labelledby="channelTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">رسانه‌ی پایگاه</span>
+        <h2 class="sec-title" id="channelTitle">کانال پایگاه، <span class="green">همیشه همراه</span></h2>
+        <p class="sec-note" style="color:#CFE4D6">برنامه‌ها، گزارش‌ها و اطلاعیه‌ها اول از کانال رسمی پایگاه منتشر می‌شود؛ کافی است عضو باشید.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">06</span>
+    </div>
+    <div class="channel-grid">
+      <div class="reveal">
+        <div class="channel-feats">
+          <div class="channel-feat"><svg class="icon"><use href="#i-calendar"/></svg> اطلاع فوری برنامه‌ها و تغییرات</div>
+          <div class="channel-feat"><svg class="icon"><use href="#i-camera"/></svg> گزارش تصویری فعالیت‌ها</div>
+          <div class="channel-feat"><svg class="icon"><use href="#i-poll"/></svg> نظرسنجی و نظرخواهی از اعضا</div>
+          <div class="channel-feat"><svg class="icon"><use href="#i-book"/></svg> متن و فایل جلسات و دوره‌ها</div>
+        </div>
+        <div class="channel-stats">
+          <div class="chan-stat"><b>۲۴۸۰</b><span>عضو کانال</span></div>
+          <div class="chan-stat"><b>۱۲۰+</b><span>پست در ماه</span></div>
+          <div class="chan-stat"><b>۱۲</b><span>سال سابقه</span></div>
+        </div>
+        <div class="channel-cta">
+          <a class="btn btn-lg btn-on-dark" href="https://t.me/RahrovanShohada" target="_blank" rel="noopener" id="channelJoin">
+            <svg class="icon"><use href="#i-send"/></svg>
+            عضویت در کانال
+          </a>
+          <button type="button" class="btn btn-lg" id="copyChannel" style="background:transparent;color:#F3EEE2;box-shadow:-5px 5px 0 rgba(0,0,0,.55)">
+            <svg class="icon"><use href="#i-copy"/></svg>
+            کپی آدرس
+          </button>
+          <span class="channel-handle">@RahrovanShohada</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <div class="phone" role="img" aria-label="نمونه‌ای از کانال رسمی پایگاه">
+          <div class="phone__bar"><span>RAHROVAN · BASE CHANNEL</span><span id="phoneClock">00:00</span></div>
+          <div class="phone__head">
+            <svg class="phone__avatar" viewBox="0 0 100 100" aria-hidden="true">
+              <rect width="100" height="100" rx="10" fill="#0E5A41"/>
+              <path d="M50 14l3.4 8.6L62 26l-8.6 3.4L50 38l-3.4-8.6L38 26l8.6-3.4z" fill="#F2A71B"/>
+              <path d="M27 84V54a23 23 0 0 1 46 0v30" fill="none" stroke="#F3EEE2" stroke-width="7"/>
+              <rect x="18" y="84" width="64" height="7" fill="#F3EEE2"/>
+            </svg>
+            <div>
+              <div class="phone__ch-name">پایگاه مقاومت بسیج رهروان شهدا</div>
+              <div class="phone__ch-sub">۲٬۴۸۰ عضو · کانال رسمی</div>
+            </div>
+          </div>
+          <div class="phone__feed" id="channelFeed">
+            <div class="post post--pinned">
+              <span class="post__pin"><svg class="icon"><use href="#i-pin"/></svg> سنجاق‌شده</span>
+              <p>📌 برنامه‌ی این هفته پایگاه منتشر شد؛ ساعت جلسه‌ی شورا به دوشنبه ۱۸:۰۰ تغییر کرد. کاملِ برنامه در پست بعدی.</p>
+              <div class="post__foot"><span class="views"><svg class="icon"><use href="#i-eye"/></svg> ۱٬۲۰۴</span><span>۹:۳۰</span></div>
+            </div>
+            <div class="post">
+              <p>فردا سه‌شنبه: تفسیر قرآن ساعت ۱۷:۰۰ با استقبال از دوره‌ی «مبانی بصیرت» همراه است؛ علاقه‌مندان از طریق همین کانال ثبت‌نام کنند. 📖</p>
+              <div class="post__foot"><span class="views"><svg class="icon"><use href="#i-eye"/></svg> ۸۶۴</span><span>دیروز</span></div>
+            </div>
+            <div class="post">
+              <p>📊 نظرسنجی هفته: برنامه‌ی جمعه‌ی آینده پایگاه را شما انتخاب کنید.</p>
+              <div class="post__poll" id="channelPoll" role="group" aria-label="نظرسنجی برنامه جمعه آینده">
+                <button type="button" class="poll-opt" data-votes="42"><span class="poll-opt__fill"></span><span class="poll-opt__label">اردوی کوهستان</span><span class="poll-opt__pct">—</span></button>
+                <button type="button" class="poll-opt" data-votes="31"><span class="poll-opt__fill"></span><span class="poll-opt__label">مسابقه‌ی فوتسال</span><span class="poll-opt__pct">—</span></button>
+                <button type="button" class="poll-opt" data-votes="53"><span class="poll-opt__fill"></span><span class="poll-opt__label">شب شعر و مدیحه</span><span class="poll-opt__pct">—</span></button>
+                <button type="button" class="poll-opt" data-votes="26"><span class="poll-opt__fill"></span><span class="poll-opt__label">جلسه‌ی پرسش و پاسخ</span><span class="poll-opt__pct">—</span></button>
+              </div>
+              <div class="poll-total" id="pollTotal">برای ثبت رأی، یک گزینه را انتخاب کنید</div>
+              <div class="post__foot"><span class="views"><svg class="icon"><use href="#i-eye"/></svg> ۱٬۵۳۲</span><span>۲ روز پیش</span></div>
+            </div>
+            <div class="post">
+              <div class="post__art">
+                <svg viewBox="0 0 300 140" aria-hidden="true">
+                  <rect width="300" height="140" fill="#0B3B2C"/>
+                  <rect x="18" y="18" width="120" height="104" fill="#F3EEE2" stroke="#171512" stroke-width="4"/>
+                  <rect x="162" y="18" width="120" height="46" fill="#F2A71B" stroke="#171512" stroke-width="4"/>
+                  <rect x="162" y="76" width="120" height="46" fill="#0E5A41" stroke="#171512" stroke-width="4"/>
+                  <path d="M34 106l30-44 22 32 12-16 26 28z" fill="#0E5A41" stroke="#171512" stroke-width="3"/>
+                  <circle cx="112" cy="40" r="10" fill="#F2A71B" stroke="#171512" stroke-width="3"/>
+                  <path d="M170 41h104M170 90h40" stroke="#171512" stroke-width="6"/>
+                </svg>
+              </div>
+              <p>گزارش تصویری جهاد خدمت مردمی؛ امروز هم در خانه‌ی چند خانواده‌ی محله مهمانِ لبخند بودیم. 🤝</p>
+              <div class="post__foot"><span class="views"><svg class="icon"><use href="#i-eye"/></svg> ۲٬۱۱۰</span><span>۳ روز پیش</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== عضویت ===== -->
+<section class="section" id="join" aria-labelledby="joinTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">همراه ما باش</span>
+        <h2 class="sec-title" id="joinTitle">عضویت در <span class="green">پایگاه رهروان شهدا</span></h2>
+        <p class="sec-note">سه گام ساده تا اولین برنامه؛ فرم را پر کنید، مسئول مربوطه تماس می‌گیرد و شما با انتخاب رسته‌ی علاقه‌مندی، شروع می‌کنید.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">07</span>
+    </div>
+    <div class="join-grid">
+      <div class="join-steps">
+        <div class="join-step reveal">
+          <span class="join-step__num">1</span>
+          <div><b>ثبت درخواست</b><p>فرم روبه‌رو را پر کنید؛ چند دقیقه بیشتر طول نمی‌کشد.</p></div>
+        </div>
+        <div class="join-step reveal">
+          <span class="join-step__num">2</span>
+          <div><b>گفت‌وگوی آشنایی</b><p>یک جلسه‌ی صمیمانه در پایگاه؛ معرفی رسته‌ها، برنامه‌ها و انتظارات.</p></div>
+        </div>
+        <div class="join-step reveal">
+          <span class="join-step__num">3</span>
+          <div><b>شروع فعالیت</b><p>با انتخاب رسته‌ی علاقه‌مندی، اولین برنامه‌ی هفتگی از آنِ شماست.</p></div>
+        </div>
+      </div>
+      <div class="join-form-card reveal">
+        <form id="joinForm" novalidate>
+          <div class="field">
+            <label for="joinName">نام و نام خانوادگی <span class="req">*</span></label>
+            <input type="text" id="joinName" name="name" autocomplete="name" placeholder="مثلاً: محمد محمدی">
+            <span class="error-msg" id="nameErr">نام را کامل وارد کنید (حداقل ۳ حرف)</span>
+          </div>
+          <div class="field">
+            <label for="joinPhone">شماره موبایل <span class="req">*</span></label>
+            <input type="tel" id="joinPhone" name="phone" autocomplete="tel" inputmode="tel" placeholder="۰۹۱۲۳۴۵۶۷۸۹">
+            <span class="error-msg" id="phoneErr">شماره موبایل معتبر وارد کنید؛ مانند ۰۹۱۲۳۴۵۶۷۸۹</span>
+          </div>
+          <div class="field">
+            <label for="joinBranch">رسته‌ی علاقه‌مندی</label>
+            <select id="joinBranch" name="branch">
+              <option value="cultural">فرهنگی</option>
+              <option value="edu">آموزشی</option>
+              <option value="sport">ورزشی</option>
+              <option value="media">رسانه‌ای</option>
+              <option value="jihadi">جهادی و خدمت</option>
+              <option value="unknown">هنوز نمی‌دانم</option>
+            </select>
+          </div>
+          <div class="field">
+            <label for="joinMsg">توضیح (اختیاری)</label>
+            <textarea id="joinMsg" name="msg" placeholder="اگر دوست دارید، کمی از خودتان بنویسید…"></textarea>
+          </div>
+          <button type="submit" class="btn btn-primary btn-lg btn-block" id="joinSubmit">
+            <svg class="icon"><use href="#i-send"/></svg>
+            ارسال درخواست عضویت
+          </button>
+          <p class="form-note"><svg class="icon"><use href="#i-shield"/></svg> اطلاعات شما فقط برای هماهنگی عضویت استفاده می‌شود.</p>
+        </form>
+        <div class="join-success" id="joinSuccess">
+          <div class="big-check"><svg class="icon"><use href="#i-check"/></svg></div>
+          <h3>درخواست عضویت شما ثبت شد</h3>
+          <p>تا ۴۸ ساعت آینده از سوی مسئول پایگاه با شما تماس گرفته می‌شود. کد پیگیری:</p>
+          <span class="track-code" id="trackCode">RC-0000</span>
+          <p style="margin-top:16px"><button type="button" class="btn" id="joinReset">ثبت درخواست جدید</button></p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== از زبان رهروان ===== -->
+<section class="section section--tint" id="voices" aria-labelledby="voicesTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">حرفِ دل رهروان</span>
+        <h2 class="sec-title" id="voicesTitle">از زبان <span class="green">اعضای پایگاه</span></h2>
+        <p class="sec-note">بهترین گواهِ پایگاه، حرف‌های خودِ رهروان است؛ چند روایت کوتاه از اعضای رسته‌های مختلف.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">08</span>
+    </div>
+    <div class="voices-grid">
+      <figure class="voice-card reveal">
+        <span class="voice-card__mark" aria-hidden="true">«</span>
+        <p>اول برای نماز اومدم و برای برادری موندم. اینجا هر کسی یک سهم دارد؛ از حلقه‌ی قرآن و سرود تا ورزش و جهاد خدمت.</p>
+        <footer>
+          <span class="avatar"><svg class="icon"><use href="#i-users"/></svg></span>
+          <div><b>رضا محمدی</b><span>رسته‌ی ورزشی · ۳ سال است رهرو است</span></div>
+        </footer>
+      </figure>
+      <figure class="voice-card reveal">
+        <span class="voice-card__mark" aria-hidden="true">«</span>
+        <p>کارگاه «قلم برای سنگر» یادم داد با موبایلم برای کانال پایگاه محتوا بسازم؛ حالا گزارشِ هر اردو را خودمان تهیه می‌کنیم.</p>
+        <footer>
+          <span class="avatar"><svg class="icon"><use href="#i-camera"/></svg></span>
+          <div><b>زهرا کریمی</b><span>رسته‌ی رسانه‌ای · گروه محتوای کانال</span></div>
+        </footer>
+      </figure>
+      <figure class="voice-card reveal">
+        <span class="voice-card__mark" aria-hidden="true">«</span>
+        <p>در جهاد خدمت، خانواده‌های محله را از نزدیک شناختم؛ خدمتِ واقعی همان مدرسه‌ای است که در هیچ کلاسی درس نمی‌دهند.</p>
+        <footer>
+          <span class="avatar"><svg class="icon"><use href="#i-heart"/></svg></span>
+          <div><b>امیر حسینی</b><span>رسته‌ی جهادی · مسئول گروه خدمت</span></div>
+        </footer>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<!-- ===== سوالات متداول ===== -->
+<section class="section" id="faq" aria-labelledby="faqTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">راهنمای سریع</span>
+        <h2 class="sec-title" id="faqTitle">سوالات <span class="green">متداول</span></h2>
+        <p class="sec-note">پاسخ پرتکرارترین پرسش‌ها؛ اگر پاسخ‌تان را پیدا نکردید، از بخش «تماس با ما» بپرسید.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">09</span>
+    </div>
+    <div class="faq-list" id="faqList">
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>عضویت در پایگاه چه شرایطی دارد؟</span>
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>علاقه و آمادگی حضور در برنامه‌ها، تنها شرط است. پایگاه برای همه‌ی جوانان و نوجوانان محله — خواهران و برادران — باز است و رسته‌ها متناسب با سن و علاقه‌ی هر نفر پیشنهاد می‌شود.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>هزینه‌ی عضویت چقدر است؟</span>
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>عضویت و همه‌ی برنامه‌های عمومی پایگاه رایگان و آزاد است. تنها در اردوها، هزینه‌ی واقعیِ خود اردو (حمل‌ونقل و خوراک) بین شرکت‌کنندگان تقسیم می‌شود.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>برنامه‌ها برای عموم آزاد است؟</span>
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>بله؛ نماز جماعت، حلقه‌های قرآن و برنامه‌های فرهنگی برای همه‌ی اهالی محله آزاد است. برخی دوره‌های آموزشی به دلیل ظرفیت محدود، نیازمند ثبت‌نام قبلی از طریق کانال پایگاه هستند.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>چطور در گروه رسانه‌ی پایگاه فعالیت کنم؟</span>
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>در فرم عضویت، رسته‌ی «رسانه‌ای» را انتخاب کنید و در کارگاه «قلم برای سنگر» شرکت کنید؛ تیم رسانه‌ی پایگاه از عکاسی خبری تا تدوین و انتشار در کانال را به شما یاد می‌دهد.</p></div></div>
+      </div>
+      <div class="faq-item">
+        <button type="button" class="faq-q" aria-expanded="false">
+          <span>آدرس پایگاه کجاست و چه ساعاتی باز است؟</span>
+          <svg class="icon"><use href="#i-plus"/></svg>
+        </button>
+        <div class="faq-a"><div class="faq-a__inner"><p>نشانی کامل و نقشه‌ی مسیر در بخش «تماس با ما» آمده است. پایگاه شنبه تا پنجشنبه از ساعت ۹ تا ۲۰ پذیرای عزیزان است و در ایام مناسبت‌ها، برنامه‌های ویژه دارد.</p></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== تماس با ما ===== -->
+<section class="section section--tint" id="contact" aria-labelledby="contactTitle">
+  <div class="container">
+    <div class="sec-head reveal">
+      <div class="sec-head__text">
+        <span class="kicker">راه‌های ارتباطی</span>
+        <h2 class="sec-title" id="contactTitle">تماس با <span class="green">ما</span></h2>
+        <p class="sec-note">سوالی دارید یا می‌خواهید از نزدیک بیایید؟ همه‌ی راه‌ها در ادامه؛ منتظرتان هستیم.</p>
+      </div>
+      <span class="sec-index" aria-hidden="true">10</span>
+    </div>
+    <div class="contact-grid">
+      <div class="contact-cards reveal">
+        <div class="contact-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-pin"/></svg></div>
+          <b>نشانی پایگاه</b>
+          <p>تهران، خیابان فرهنگ، جنب مسجد جامع محله، پایگاه مقاومت بسیج رهروان شهدا</p>
+          <span class="sample-tag">نشانی نمونه</span>
+        </div>
+        <div class="contact-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-phone"/></svg></div>
+          <b>تلفن پایگاه</b>
+          <p><span dir="ltr">۰۲۱-۱۲۳۴۵۶۷۸</span></p>
+          <span class="sample-tag">شماره نمونه</span>
+        </div>
+        <div class="contact-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-clock"/></svg></div>
+          <b>ساعت پاسخگویی</b>
+          <p>شنبه تا پنجشنبه · ۹ تا ۲۰</p>
+        </div>
+        <div class="contact-card">
+          <div class="icon-box"><svg class="icon"><use href="#i-at"/></svg></div>
+          <b>کانال رسمی</b>
+          <p><span dir="ltr">@RahrovanShohada</span></p>
+          <span class="sample-tag">آیدی نمونه</span>
+        </div>
+      </div>
+      <div class="reveal">
+        <figure class="map-card">
+          <svg viewBox="0 0 460 320" role="img" aria-label="نقشه‌ی تقریبی موقعیت پایگاه در محله">
+            <rect width="460" height="320" fill="#EAE3D2"/>
+            <g stroke="#F3EEE2" stroke-width="18">
+              <path d="M0 90H460M0 200H460M120 0V320M300 0V320"/>
+            </g>
+            <g stroke="#171512" stroke-width="3" stroke-dasharray="10 8">
+              <path d="M0 90H460M0 200H460M120 0V320M300 0V320"/>
+            </g>
+            <rect x="150" y="110" width="120" height="70" fill="#0E5A41" stroke="#171512" stroke-width="4"/>
+            <rect x="330" y="30" width="90" height="40" fill="#F2A71B" stroke="#171512" stroke-width="4"/>
+            <rect x="30" y="225" width="70" height="50" fill="#F3EEE2" stroke="#171512" stroke-width="4"/>
+            <rect x="330" y="225" width="100" height="60" fill="#F3EEE2" stroke="#171512" stroke-width="4"/>
+            <path d="M60 90l20-14 14 6 12-10" fill="none" stroke="#171512" stroke-width="3"/>
+            <g>
+              <path d="M210 150s-26-22-26-41a26 26 0 0 1 52 0c0 19-26 41-26 41z" fill="#CE3A2A" stroke="#171512" stroke-width="4"/>
+              <circle cx="210" cy="108" r="9" fill="#F3EEE2" stroke="#171512" stroke-width="3"/>
+            </g>
+            <text x="210" y="215" text-anchor="middle" font-size="17" font-weight="bold" fill="#171512" font-family="Vazirmatn,sans-serif">پایگاه رهروان شهدا</text>
+          </svg>
+          <figcaption>
+            <span>موقعیت تقریبی روی نقشه‌ی محله</span>
+            <span class="mono" style="direction:ltr">35.69°N · 51.42°E</span>
+          </figcaption>
+        </figure>
+        <div class="contact-socials">
+          <a class="btn btn-sm" href="https://t.me/RahrovanShohada" target="_blank" rel="noopener">
+            <svg class="icon"><use href="#i-send"/></svg>
+            کانال رسمی
+          </a>
+          <a class="btn btn-sm" href="mailto:info@rahrovan-shohada.ir">
+            <svg class="icon"><use href="#i-mail"/></svg>
+            ایمیل پایگاه
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== مارکی کلمات ===== -->
+<div class="words-marquee" aria-hidden="true">
+  <div class="words-marquee__track">
+    <div class="words-marquee__group">
+      <span>ایثار</span><span>نماز</span><span>قرآن</span><span>بصیرت</span><span>جهاد</span><span>خدمت</span><span>برادری</span><span>ایستادگی</span>
+    </div>
+    <div class="words-marquee__group">
+      <span>ایثار</span><span>نماز</span><span>قرآن</span><span>بصیرت</span><span>جهاد</span><span>خدمت</span><span>برادری</span><span>ایستادگی</span>
+    </div>
+  </div>
+</div>
+
+<!-- ===== فوتر ===== -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer__wordmark" aria-hidden="true">رهروان شهدا</div>
+    <div class="footer__main">
+      <div class="footer__about">
+        <span class="brand">
+          <svg class="brand__mark" viewBox="0 0 100 100" aria-hidden="true">
+            <rect width="100" height="100" rx="14" fill="#0E5A41"/>
+            <path d="M50 6l3.4 8.6L62 18l-8.6 3.4L50 30l-3.4-8.6L38 18l8.6-3.4z" fill="#F2A71B"/>
+            <path d="M27 84V54a23 23 0 0 1 46 0v30" fill="none" stroke="#F3EEE2" stroke-width="7"/>
+            <rect x="18" y="84" width="64" height="7" fill="#F3EEE2"/>
+          </svg>
+          <span class="brand__name">
+            <strong>رهروان شهدا</strong>
+            <span>پایگاه مقاومت بسیج</span>
+          </span>
+        </span>
+        <p>از سال ۱۳۹۲ در کنار مردم محله؛ با نماز شروع کردیم و با خدمت ادامه می‌دهیم. پایگاه، خانه‌ی همه‌ی رهروانِ شهدا است.</p>
+      </div>
+      <nav aria-label="دسترسی سریع">
+        <h4>دسترسی سریع</h4>
+        <ul>
+          <li><a href="#programs">برنامه‌های هفتگی</a></li>
+          <li><a href="#activities">گزارش فعالیت‌ها</a></li>
+          <li><a href="#events">رویدادها و مناسبت‌ها</a></li>
+          <li><a href="#news">اخبار و اطلاعیه‌ها</a></li>
+          <li><a href="#channel">کانال رسمی</a></li>
+          <li><a href="#join">عضویت در پایگاه</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="مناسبت‌های پیش رو">
+        <h4>مناسبت‌های پیش رو</h4>
+        <ul>
+          <li><a href="#events">جشن شب یلدا — ۳۰ آذر</a></li>
+          <li><a href="#events">۱۹ دی — قیام خونین مردم قم</a></li>
+          <li><a href="#events">۱۲ بهمن — آغاز دهه‌ی فجر</a></li>
+          <li><a href="#events">۲۲ بهمن — پیروزی انقلاب اسلامی</a></li>
+          <li><a href="#events">نوروز ۱۴۰۶ — سال نو</a></li>
+        </ul>
+      </nav>
+    </div>
+    <div class="footer__bottom">
+      <span>© <span class="fa-year" id="faYear">۱۴۰۵</span> پایگاه مقاومت بسیج رهروان شهدا — همه‌ی حقوق محفوظ است.</span>
+      <span class="demo-badge">نسخه‌ی نمایشی — آمار و بخشی از محتوا نمونه است</span>
+    </div>
+  </div>
+</footer>
+
+<button type="button" class="back-top" id="backTop" aria-label="بازگشت به بالای صفحه">
+  <svg class="icon"><use href="#i-up"/></svg>
+</button>
+
+<div class="toast-zone" id="toastZone" aria-live="polite" aria-atomic="false"></div>
+
+<dialog class="memory-dialog" id="memoryDialog" aria-labelledby="memoryDialogTitle">
+  <form method="dialog" id="memoryForm">
+    <div class="memory-dialog__head">
+      <b id="memoryDialogTitle">ثبت خاطره</b>
+      <button type="button" class="icon-btn" id="memoryClose" aria-label="بستن">
+        <svg class="icon"><use href="#i-x"/></svg>
+      </button>
+    </div>
+    <div class="memory-dialog__body">
+      <div class="field">
+        <label for="memoryName">نام شما <span class="req">*</span></label>
+        <input type="text" id="memoryName" placeholder="مثلاً: رضا محمدی">
+        <span class="error-msg" id="memoryNameErr">نام را کامل وارد کنید</span>
+      </div>
+      <div class="field">
+        <label for="memoryText">خاطره‌تان را بنویسید <span class="req">*</span></label>
+        <textarea id="memoryText" placeholder="آن روز در اردو…"></textarea>
+        <span class="error-msg" id="memoryTextErr">متن خاطره را بنویسید (حداقل ۱۰ حرف)</span>
+      </div>
+      <button type="submit" class="btn btn-primary btn-block">
+        <svg class="icon"><use href="#i-send"/></svg>
+        ارسال برای بررسی
+      </button>
+    </div>
+  </form>
+</dialog>
+<script>
+(function () {
+'use strict';
+
+/* ============ ابزارهای عمومی ============ */
+var FA_DIGITS = '۰۱۲۳۴۵۶۷۸۹';
+function faDigits(s) { return String(s).replace(/\d/g, function (d) { return FA_DIGITS[+d]; }); }
+function enDigits(s) {
+  return String(s).replace(/[۰-۹]/g, function (d) { return FA_DIGITS.indexOf(d); })
+                  .replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); });
+}
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function $(sel, ctx) { return (ctx || document).querySelector(sel); }
+function $all(sel, ctx) { return Array.prototype.slice.call((ctx || document).querySelectorAll(sel)); }
+var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ============ توست ============ */
+var toastZone = $('#toastZone');
+function showToast(msg) {
+  if (!toastZone) return;
+  while (toastZone.children.length >= 3) toastZone.removeChild(toastZone.firstChild);
+  var t = document.createElement('div');
+  t.className = 'toast';
+  t.innerHTML = '<svg class="icon"><use href="#i-check"/></svg><span></span>' +
+    '<button type="button" class="toast__close" aria-label="بستن پیام"><svg class="icon"><use href="#i-x"/></svg></button>';
+  t.children[1].textContent = msg;
+  toastZone.appendChild(t);
+  var kill = function () {
+    t.classList.add('is-leaving');
+    setTimeout(function () { if (t.parentNode) t.parentNode.removeChild(t); }, 260);
+  };
+  t.querySelector('.toast__close').addEventListener('click', kill);
+  setTimeout(kill, 3800);
+}
+
+/* ============ حالت روشن/تاریک ============ */
+var themeMeta = $('meta[name="theme-color"]');
+function applyTheme(t) {
+  document.documentElement.dataset.theme = t;
+  var btn = $('#themeToggle');
+  if (btn) btn.setAttribute('aria-pressed', String(t === 'dark'));
+  if (themeMeta) themeMeta.setAttribute('content', t === 'dark' ? '#16180F' : '#F3EEE2');
+}
+(function initTheme() {
+  var saved = null;
+  try { saved = localStorage.getItem('rs-theme'); } catch (e) {}
+  applyTheme(saved || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light'));
+})();
+$('#themeToggle').addEventListener('click', function () {
+  var next = document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark';
+  applyTheme(next);
+  try { localStorage.setItem('rs-theme', next); } catch (e) {}
+  showToast(next === 'dark' ? 'حالت شب فعال شد' : 'حالت روز فعال شد');
+});
+
+/* ============ منوی موبایل ============ */
+var navToggle = $('#navToggle'), mainNav = $('#mainNav');
+var iconMenu = $('.icon-menu', navToggle), iconClose = $('.icon-close', navToggle);
+function setNav(open) {
+  mainNav.classList.toggle('is-open', open);
+  navToggle.setAttribute('aria-expanded', String(open));
+  iconMenu.style.display = open ? 'none' : 'block';
+  iconClose.style.display = open ? 'block' : 'none';
+}
+navToggle.addEventListener('click', function () { setNav(!mainNav.classList.contains('is-open')); });
+mainNav.addEventListener('click', function (e) { if (e.target.closest('a')) setNav(false); });
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape' && mainNav.classList.contains('is-open')) { setNav(false); navToggle.focus(); }
+});
+document.addEventListener('click', function (e) {
+  if (mainNav.classList.contains('is-open') && !e.target.closest('.header-inner')) setNav(false);
+});
+
+/* ============ اسکرول: نوار پیشرفت، هدر، دکمه بالا، لینک فعال ============ */
+var progressBar = $('#scrollProgress'), header = $('#siteHeader'), backTop = $('#backTop');
+var navLinks = $all('.main-nav a[href^="#"]');
+var sections = navLinks.map(function (a) { return $(a.getAttribute('href')); });
+var ticking = false;
+function onScroll() {
+  if (ticking) return;
+  ticking = true;
+  requestAnimationFrame(function () {
+    var doc = document.documentElement;
+    var max = doc.scrollHeight - window.innerHeight;
+    var ratio = max > 0 ? window.scrollY / max : 0;
+    if (progressBar) progressBar.style.width = (ratio * 100).toFixed(2) + '%';
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 10);
+    if (backTop) backTop.classList.toggle('is-shown', window.scrollY > 600);
+    if (!reduceMotion) revealPassed();
+    var current = '';
+    sections.forEach(function (sec) {
+      if (sec && sec.getBoundingClientRect().top <= 140) current = '#' + sec.id;
+    });
+    navLinks.forEach(function (a) {
+      a.setAttribute('aria-current', a.getAttribute('href') === current ? 'true' : 'false');
+    });
+    ticking = false;
+  });
+}
+window.addEventListener('scroll', onScroll, { passive: true });
+onScroll();
+if (backTop) backTop.addEventListener('click', function () { window.scrollTo({ top: 0, behavior: reduceMotion ? 'auto' : 'smooth' }); });
+
+/* ============ ظاهر شدن هنگام اسکرول ============ */
+var revealEls = $all('.reveal');
+if ('IntersectionObserver' in window && !reduceMotion) {
+  var ro = new IntersectionObserver(function (entries) {
+    entries.forEach(function (en) {
+      if (en.isIntersecting) { en.target.classList.add('in'); ro.unobserve(en.target); }
+    });
+  }, { threshold: 0.12 });
+  revealEls.forEach(function (el) { ro.observe(el); });
+} else {
+  revealEls.forEach(function (el) { el.classList.add('in'); });
+}
+function revealPassed() {
+  // پشتیبانِ ناظر با پرس‌وجوی زنده: المان‌هایی که در پرش‌های لحظه‌ای اسکرول از دید خارج شده‌اند
+  var vh = window.innerHeight;
+  $all('.reveal:not(.in)').forEach(function (el) {
+    if (el.getBoundingClientRect().top <= vh - 40) {
+      el.classList.add('in');
+    }
+  });
+}
+
+/* ============ شمارنده‌های هیرو ============ */
+var statsBox = $('#heroStats');
+function animateCount(el) {
+  var target = +el.dataset.count, suffix = el.dataset.suffix || '';
+  if (reduceMotion) { el.textContent = faDigits(target) + suffix; return; }
+  var t0 = null, dur = 1300;
+  function step(ts) {
+    if (!t0) t0 = ts;
+    var p = Math.min(1, (ts - t0) / dur);
+    var val = Math.round(target * (1 - Math.pow(1 - p, 3)));
+    el.textContent = faDigits(val) + suffix;
+    if (p < 1) requestAnimationFrame(step);
+  }
+  requestAnimationFrame(step);
+}
+if (statsBox && 'IntersectionObserver' in window) {
+  var so = new IntersectionObserver(function (entries) {
+    if (entries[0].isIntersecting) {
+      $all('b[data-count]', statsBox).forEach(animateCount);
+      so.disconnect();
+    }
+  }, { threshold: 0.4 });
+  so.observe(statsBox);
+} else if (statsBox) {
+  $all('b[data-count]', statsBox).forEach(animateCount);
+}
+
+/* ============ زمان تهران ============ */
+var TZ_OFFSET = 3.5 * 3600e3; // ایران، UTC+3:30
+function tehranNow() {
+  // یک Date که مختصات UTC آن = زمان دیواری تهران است
+  return new Date(Date.now() + TZ_OFFSET + new Date().getTimezoneOffset() * 60e3);
+}
+function tehranYMD() {
+  var d = tehranNow();
+  return { y: d.getUTCFullYear(), m: d.getUTCMonth() + 1, d: d.getUTCDate(), wd: d.getUTCDay() };
+}
+
+/* ============ ساعت و تاریخ زنده ============ */
+var clockEl = $('#liveClock'), dateEl = $('#liveDate'), phoneClock = $('#phoneClock');
+var dateFmt, datePartsFmt, timeFmt;
+try {
+  dateFmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  datePartsFmt = new Intl.DateTimeFormat('fa-IR-u-ca-persian', { timeZone: 'Asia/Tehran', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+  timeFmt = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tehran', hour: '2-digit', minute: '2-digit', second: '2-digit', hour12: false });
+} catch (e) { dateFmt = null; timeFmt = null; }
+function persianDateText() {
+  // ترتیب طبیعی فارسی: «دوشنبه ۲۳ آذر ۱۴۰۵»
+  try {
+    var get = {};
+    datePartsFmt.formatToParts(new Date()).forEach(function (p) { get[p.type] = p.value; });
+    if (get.weekday && get.day) return get.weekday + ' ' + get.day + ' ' + get.month + ' ' + get.year;
+  } catch (e) {}
+  return null;
+}
+function tickClock() {
+  var n = tehranNow();
+  var hm = pad2(n.getUTCHours()) + ':' + pad2(n.getUTCMinutes());
+  var hms = hm + ':' + pad2(n.getUTCSeconds());
+  if (clockEl) clockEl.textContent = faDigits(hms);
+  if (phoneClock) phoneClock.textContent = faDigits(hm);
+  if (dateEl) {
+    var manual = persianDateText();
+    if (manual) dateEl.textContent = manual;
+    else dateEl.textContent = dateFmt
+      ? dateFmt.format(new Date())
+      : faDigits(n.getUTCFullYear()) + '/' + faDigits(n.getUTCMonth() + 1) + '/' + faDigits(n.getUTCDate());
+  }
+}
+tickClock();
+setInterval(tickClock, 500);
+
+/* ============ اوقات شرعی (روش مؤسسه ژئوفیزیک تهران، آفلاین) ============ */
+var CITIES = [
+  { name: 'تهران', lat: 35.6944, lng: 51.4215 },
+  { name: 'مشهد', lat: 36.2972, lng: 59.6067 },
+  { name: 'اصفهان', lat: 32.6539, lng: 51.6660 },
+  { name: 'شیراز', lat: 29.5918, lng: 52.5837 },
+  { name: 'تبریز', lat: 38.0800, lng: 46.2919 },
+  { name: 'اهواز', lat: 31.3183, lng: 48.6706 },
+  { name: 'قم', lat: 34.6399, lng: 50.8759 },
+  { name: 'کرمان', lat: 30.2839, lng: 57.0834 },
+  { name: 'رشت', lat: 37.2808, lng: 49.5832 },
+  { name: 'یزد', lat: 31.8974, lng: 54.3569 }
+];
+var PT = {
+  d2r: Math.PI / 180, r2d: 180 / Math.PI,
+  sin: function (x) { return Math.sin(x * this.d2r); },
+  cos: function (x) { return Math.cos(x * this.d2r); },
+  tan: function (x) { return Math.tan(x * this.d2r); },
+  arcsin: function (x) { return Math.asin(x) * this.r2d; },
+  arccos: function (x) { return Math.acos(x) * this.r2d; },
+  arctan2: function (y, x) { return Math.atan2(y, x) * this.r2d; },
+  arccot: function (x) { return Math.atan(1 / x) * this.r2d; },
+  fixAngle: function (a) { return a - 360 * Math.floor(a / 360); },
+  fixHour: function (h) { return h - 24 * Math.floor(h / 24); }
+};
+function julian(y, m, d) {
+  if (m <= 2) { y -= 1; m += 12; }
+  var A = Math.floor(y / 100), B = 2 - A + Math.floor(A / 4);
+  return Math.floor(365.25 * (y + 4716)) + Math.floor(30.6001 * (m + 1)) + d + B - 1524.5;
+}
+function sunPosition(jd) {
+  var D = jd - 2451545.0;
+  var g = PT.fixAngle(357.529 + 0.98560028 * D);
+  var q = PT.fixAngle(280.459 + 0.98564736 * D);
+  var L = PT.fixAngle(q + 1.915 * PT.sin(g) + 0.020 * PT.sin(2 * g));
+  var e = 23.439 - 0.00000036 * D;
+  var decl = PT.arcsin(PT.sin(e) * PT.sin(L));
+  var RA = PT.fixHour(PT.arctan2(PT.cos(e) * PT.sin(L), PT.cos(L)) / 15);
+  var eqt = q / 15 - RA;
+  return { decl: decl, eqt: eqt };
+}
+function computePrayerTimes(ymd, city) {
+  var lat = city.lat, lng = city.lng, tz = 3.5;
+  var jd = julian(ymd.y, ymd.m, ymd.d) - lng / (15 * 24);
+  function midDay(t) { return PT.fixHour(12 - sunPosition(jd + t).eqt); }
+  function angleTime(angle, t, ccw) {
+    var decl = sunPosition(jd + t).decl;
+    var noon = midDay(t);
+    var inner = (-PT.sin(angle) - PT.sin(decl) * PT.sin(lat)) / (PT.cos(decl) * PT.cos(lat));
+    if (inner < -1 || inner > 1) return NaN;
+    var T = PT.arccos(inner) / 15;
+    return noon + (ccw ? -T : T);
+  }
+  function asrTime(t) {
+    var decl = sunPosition(jd + t).decl;
+    var angle = -PT.arccot(1 + PT.tan(Math.abs(lat - decl)));
+    return angleTime(angle, t);
+  }
+  // مقادیر اولیه (ساعت)، سپس دو تکرار برای همگرایی
+  var t = { fajr: 5, sunrise: 6, dhuhr: 12, asr: 13, sunset: 18, maghrib: 18, isha: 18.5 };
+  for (var i = 0; i < 2; i++) {
+    var f = t.fajr / 24, sr = t.sunrise / 24, dh = t.dhuhr / 24, as = t.asr / 24,
+        ss = t.sunset / 24, mg = t.maghrib / 24, is = t.isha / 24;
+    t.fajr = angleTime(17.7, f, true);
+    t.sunrise = angleTime(0.833, sr, true);
+    t.dhuhr = midDay(dh);
+    t.asr = asrTime(as);
+    t.sunset = angleTime(0.833, ss, false);
+    t.maghrib = angleTime(4.5, mg, false);
+    t.isha = angleTime(14, is, false);
+  }
+  var adj = tz - lng / 15;
+  Object.keys(t).forEach(function (k) { t[k] = t[k] + adj; });
+  // نیمه‌شب شرعی (جعفری): میانه‌ی مغرب تا اذان صبح روز بعد
+  t.midnight = t.sunset + (t.fajr + 24 - t.sunset) / 2;
+  t.dhuhr += 0; // زوال شرعی
+  return t;
+}
+function hmStr(hours) {
+  if (!isFinite(hours)) return '--:--';
+  hours = PT.fixHour(hours);
+  var total = Math.floor(hours * 60 + 0.5); // گرد کردن به نزدیک‌ترین دقیقه
+  return faDigits(pad2(Math.floor(total / 60)) + ':' + pad2(total % 60));
+}
+function hmValue(hours) { // دقیقه از نیمه‌شب برای مقایسه
+  hours = PT.fixHour(hours);
+  return Math.floor(hours * 60);
+}
+
+var citySelect = $('#citySelect'), prayerChips = $all('.prayer-chip'), midnightEl = $('#midnightTime');
+var PRAYER_NAMES = ['اذان صبح', 'اذان ظهر', 'اذان عصر', 'اذان مغرب', 'اذان عشا'];
+var cachedCity = null, cachedDay = -1, cachedTimes = null;
+
+function buildCitySelect() {
+  if (!citySelect) return;
+  var savedIdx = 0;
+  try { savedIdx = +localStorage.getItem('rs-city') || 0; } catch (e) {}
+  CITIES.forEach(function (c, i) {
+    var op = document.createElement('option');
+    op.value = String(i);
+    op.textContent = c.name;
+    citySelect.appendChild(op);
+  });
+  if (savedIdx < 0 || savedIdx >= CITIES.length) savedIdx = 0;
+  citySelect.value = String(savedIdx);
+  citySelect.addEventListener('change', function () {
+    try { localStorage.setItem('rs-city', citySelect.value); } catch (e) {}
+    renderPrayerTimes(true);
+  });
+}
+function renderPrayerTimes(force) {
+  if (!prayerChips.length) return;
+  var idx = citySelect ? +citySelect.value || 0 : 0;
+  var ymd = tehranYMD();
+  if (force || !cachedTimes || cachedCity !== idx || cachedDay !== ymd.d) {
+    cachedCity = idx; cachedDay = ymd.d;
+    cachedTimes = computePrayerTimes(ymd, CITIES[idx]);
+  }
+  var t = cachedTimes;
+  var vals = [t.fajr, t.sunrise, t.dhuhr, t.asr, t.maghrib, t.isha];
+  prayerChips.forEach(function (chip, i) {
+    if (chip.children[1]) chip.children[1].textContent = hmStr(vals[i]);
+    var oldBadge = chip.querySelector('.prayer-chip__badge');
+    if (oldBadge) oldBadge.remove();
+    chip.classList.remove('is-next');
+  });
+  if (midnightEl) midnightEl.textContent = hmStr(t.midnight);
+  // نماز بعدی
+  var nowMin = tehranNow();
+  var now = nowMin.getUTCHours() * 60 + nowMin.getUTCMinutes();
+  var prayVals = [
+    { name: 'اذان صبح', v: hmValue(t.fajr) },
+    { name: 'اذان ظهر', v: hmValue(t.dhuhr) },
+    { name: 'اذان عصر', v: hmValue(t.asr) },
+    { name: 'اذان مغرب', v: hmValue(t.maghrib) },
+    { name: 'اذان عشا', v: hmValue(t.isha) }
+  ];
+  var chipOrder = [0, 2, 3, 4, 5]; // ایندکس چیپ‌های مربوط به اذان‌ها
+  var nextIdx = prayVals.findIndex(function (p) { return p.v > now; });
+  var label;
+  if (nextIdx === -1) { nextIdx = 0; label = 'نماز بعدی · فردا'; }
+  else label = 'نماز بعدی';
+  var chip = prayerChips[chipOrder[nextIdx]];
+  chip.classList.add('is-next');
+  var badge = document.createElement('span');
+  badge.className = 'prayer-chip__badge';
+  badge.textContent = label;
+  chip.appendChild(badge);
+}
+buildCitySelect();
+renderPrayerTimes(true);
+setInterval(function () { renderPrayerTimes(false); }, 30000);
+
+/* ============ شمارش معکوس تا نماز جمعه ============ */
+var cdD = $('#cdD'), cdH = $('#cdH'), cdM = $('#cdM'), cdS = $('#cdS');
+function nextFridayTarget() {
+  var ymd = tehranYMD();
+  var now = tehranNow();
+  var nowMin = now.getUTCHours() * 60 + now.getUTCMinutes();
+  var daysAhead = (5 - ymd.wd + 7) % 7; // جمعه = 5
+  if (daysAhead === 0 && nowMin >= 720) daysAhead = 7; // گذشته‌ی ظهر جمعه
+  return Date.UTC(ymd.y, ymd.m - 1, ymd.d + daysAhead, 8, 30, 0); // ۱۲:۰۰ تهران = ۰۸:۳۰ UTC
+}
+var friTarget = nextFridayTarget();
+function tickCountdown() {
+  var diff = friTarget - Date.now();
+  if (diff <= 0) { friTarget = nextFridayTarget(); diff = friTarget - Date.now(); }
+  var s = Math.floor(diff / 1000);
+  var days = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  if (cdD) cdD.textContent = faDigits(days);
+  if (cdH) cdH.textContent = faDigits(pad2(h));
+  if (cdM) cdM.textContent = faDigits(pad2(m));
+  if (cdS) cdS.textContent = faDigits(pad2(sec));
+}
+tickCountdown();
+setInterval(tickCountdown, 1000);
+
+/* ============ شمارش معکوس نزدیک‌ترین رویداد ============ */
+var evD = $('#evD'), evH = $('#evH'), evM = $('#evM'), evS = $('#evS');
+var FEAT_EVENTS = [
+  { t: Date.UTC(2026, 11, 21, 13, 30, 0), title: 'جشن شب یلدای پایگاه', meta: 'شامگاه ۳۰ آذر ۱۴۰۵ · حسینیه‌ی پایگاه · عمومی و آزاد' },
+  { t: Date.UTC(2027, 1, 1, 5, 30, 0), title: 'آغاز دهه‌ی فجر', meta: 'از ۱۲ بهمن ۱۴۰۵ · برنامه‌های ده‌روزه‌ی پایگاه · عمومی' },
+  { t: Date.UTC(2027, 1, 11, 5, 30, 0), title: 'گرامیداشت پیروزی انقلاب اسلامی', meta: '۲۲ بهمن ۱۴۰۵ · راهپیمایی محله و جشن پایگاه · همگانی' },
+  { t: Date.UTC(2027, 2, 20, 20, 30, 0), title: 'جشن نوروز ۱۴۰۶ پایگاه', meta: '۱ فروردین ۱۴۰۶ · سفره‌ی هفت‌سین جمعی محله · خانوادگی' }
+];
+function currentEvent() {
+  var now = Date.now();
+  for (var i = 0; i < FEAT_EVENTS.length; i++) {
+    if (FEAT_EVENTS[i].t > now) return FEAT_EVENTS[i];
+  }
+  return null;
+}
+function renderEventInfo(e) {
+  var tEl = $('#evFeatTitle'), mEl = $('#evFeatMeta');
+  if (!tEl || !mEl) return;
+  if (!e) {
+    tEl.textContent = 'رویداد بعدی به‌زودی اعلام می‌شود';
+    mEl.textContent = 'برنامه‌های جدید، اول از کانال رسمی پایگاه منتشر می‌شود';
+    return;
+  }
+  tEl.textContent = e.title;
+  mEl.textContent = e.meta;
+}
+var evTarget = currentEvent();
+renderEventInfo(evTarget);
+function tickEventCountdown() {
+  if (!evTarget || evTarget.t <= Date.now()) {
+    evTarget = currentEvent();
+    renderEventInfo(evTarget);
+  }
+  if (!evTarget) {
+    if (evD) evD.textContent = '—';
+    if (evH) evH.textContent = '—';
+    if (evM) evM.textContent = '—';
+    if (evS) evS.textContent = '—';
+    return;
+  }
+  var s = Math.max(0, Math.floor((evTarget.t - Date.now()) / 1000));
+  var days = Math.floor(s / 86400), h = Math.floor(s % 86400 / 3600), m = Math.floor(s % 3600 / 60), sec = s % 60;
+  if (evD) evD.textContent = faDigits(days);
+  if (evH) evH.textContent = faDigits(pad2(h));
+  if (evM) evM.textContent = faDigits(pad2(m));
+  if (evS) evS.textContent = faDigits(pad2(sec));
+}
+tickEventCountdown();
+setInterval(tickEventCountdown, 1000);
+
+/* ============ ستون «امروز» در جدول برنامه ============ */
+(function markToday() {
+  var wd = tehranYMD().wd; // ۰=یکشنبه … ۵=جمعه، ۶=شنبه
+  var map = { 6: 'sat', 0: 'sun', 1: 'mon', 2: 'tue', 3: 'wed', 4: 'thu', 5: 'fri' };
+  var key = map[wd];
+  var th = $('#scheduleTable thead th[data-day="' + key + '"]');
+  if (th) th.classList.add('day-today');
+})();
+
+/* ============ داده‌ی فعالیت‌ها ============ */
+var ACT_CATS = {
+  edu: { label: 'آموزشی', cls: 'chip--edu', icon: 'i-book' },
+  cult: { label: 'فرهنگی', cls: 'chip--cult', icon: 'i-music' },
+  sport: { label: 'ورزشی', cls: 'chip--sport', icon: 'i-dumbbell' },
+  jihadi: { label: 'جهادی', cls: 'chip--jihadi', icon: 'i-heart' },
+  media: { label: 'رسانه‌ای', cls: 'chip--media', icon: 'i-camera' }
+};
+var ACTIVITIES = [
+  { cat: 'edu', date: '1405-09-18', title: 'دوره‌ی «مبانی بصیرت» آغاز شد',
+    short: 'دوره‌ی ده‌جلسه‌ای مبانی بصیرت با محوریت گفتمان انقلاب اسلامی، سه‌شنبه‌های پایگاه آغاز شد.',
+    full: 'در این دوره، مبانی نظری انقلاب، تاریخ شفاهی دفاع مقدس و مهارت تحلیل خبر مرور می‌شود. جلسه‌ی نخست با استقبال ۴۵ رهرو برگزار شد و ثبت‌نام هنوز از طریق کانال پایگاه باز است.' },
+  { cat: 'cult', date: '1405-09-12', title: 'شب شعر و مدیحه «پاییز صبر»',
+    short: 'شب شعر و مدیحه با حضور اهالی محله در حسینیه‌ی پایگاه برگزار شد.',
+    full: 'سه گروه سرودی پایگاه، دو مداح محلی و گروه تئاتر «سنگر» به اجرا پرداختند. برنامه با پذیرایی و اهدای کتاب به مهمانان پایان یافت و بیش از ۱۲۰ مهمان حضور داشتند.' },
+  { cat: 'sport', date: '1405-09-08', title: 'جام فوتسال شهدا',
+    short: 'شش تیم از مساجد و پایگاه‌های محله در جام فوتسال شهدا به رقابت پرداختند.',
+    full: 'دیدگاه‌های جذاب در زمین مصلا در جریان بود و در پایان، تیم پایگاه رهروان شهدا با نتیجه‌ی ۳ بر ۲ قهرمان شد. تقدیر از تیم‌ها جمعه‌ی هفته‌ی آینده انجام می‌شود.' },
+  { cat: 'jihadi', date: '1405-09-05', title: 'جهاد خدمت در محله',
+    short: 'هیئت جهادی پایگاه از ۱۲ خانواده‌ی محله دیدار و در تأمین نیازهای زمستانی همراهی کرد.',
+    full: 'در قالب طرح «خدمت‌کاران مؤمن»، بسته‌های زمستانی میان خانواده‌های تحت پوشش توزیع شد و خرابی‌های کوچک خانه‌ها مرمت گردید؛ همت گروه جهادی همچنان ادامه دارد.' },
+  { cat: 'media', date: '1405-09-02', title: 'کارگاه «قلم برای سنگر»',
+    short: 'کارگاه تولید محتوای موبایلی برای اعضای گروه رسانه‌ی پایگاه برگزار شد.',
+    full: 'عکاسی خبری، اصول قاب‌بندی، تدوین کوتاه و نکات انتشار در کانال، مباحث اصلی کارگاه بود؛ آثار شرکت‌کنندگان در کانال پایگاه منتشر می‌شود.' },
+  { cat: 'edu', date: '1405-08-30', title: 'کلاس فنون دفاع شخصی',
+    short: 'کلاس دفاع شخصی و فن‌بندی ویژه‌ی نوجوانان، پنجشنبه‌های پایگاه ادامه دارد.',
+    full: 'این کلاس با حضور مربی دوره‌دیده و با تمرکز بر آمادگی جسمانی، خودِ ایمن و فنون پایه برگزار می‌شود؛ والدین می‌توانند برای ثبت‌نام به پایگاه مراجعه کنند.' },
+  { cat: 'cult', date: '1405-08-28', title: 'دیدار با خانواده‌ی معظم شهدا',
+    short: 'اعضای پایگاه با خانواده‌های معظم شهدا دیدار کردند.',
+    full: 'در این دیدارها که بخشی از طرح «ادب مهر» است، حضار از روایت‌های مقاومت شنیدند؛ عزت و بزرگی این نشست‌ها، مدرسه‌ی عملی ایثار برای جوانان است.' },
+  { cat: 'sport', date: '1405-08-25', title: 'اردوی کوهستان «مسیر نور»',
+    short: 'اردوی یک‌روزه‌ی کوهستان با حضور ۶۰ رهرو برگزار شد.',
+    full: 'از طلوع تا غروب؛ صبحانه‌ی صحرایی، پیمایش مسیر، مسابقه‌ی گروهی و نماز جماعت در دامنه، بخش‌های این اردو بود. اردوی بعدی، پنجشنبه‌ی آخر آذر اعلام می‌شود.' }
+];
+var JALALI_MONTHS = ['', 'فروردین', 'اردیبهشت', 'خرداد', 'تیر', 'مرداد', 'شهریور', 'مهر', 'آبان', 'آذر', 'دی', 'بهمن', 'اسفند'];
+function jalaliDateLabel(iso) {
+  var p = iso.split('-');
+  return faDigits(+p[2]) + ' ' + JALALI_MONTHS[+p[1]] + ' ' + faDigits(p[0]);
+}
+var actsGrid = $('#activitiesGrid');
+if (actsGrid) {
+  ACTIVITIES.forEach(function (a, i) {
+    var c = ACT_CATS[a.cat];
+    var card = document.createElement('article');
+    card.className = 'act-card reveal';
+    card.dataset.cat = a.cat;
+    card.innerHTML =
+      '<div class="act-card__top">' +
+        '<span class="act-card__icon"><svg class="icon"><use href="#' + c.icon + '"/></svg></span>' +
+        '<span class="chip ' + c.cls + '">' + c.label + '</span>' +
+      '</div>' +
+      '<h3>' + a.title + '</h3>' +
+      '<p class="act-card__date">' + jalaliDateLabel(a.date) + '</p>' +
+      '<p>' + a.short + '</p>' +
+      '<div class="act-card__more">' +
+        '<p class="act-full">' + a.full + '</p>' +
+        '<button type="button" class="act-toggle" aria-expanded="false">' +
+          'گزارش کامل <svg class="icon"><use href="#i-plus"/></svg>' +
+        '</button>' +
+      '</div>';
+    actsGrid.appendChild(card);
+  });
+  actsGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.act-toggle');
+    if (!btn) return;
+    var box = btn.closest('.act-card__more');
+    var open = box.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  revealPassed(); // کارت‌های تازه‌ساخته‌شده را در صورت نیاز آشکار کن
+}
+
+/* فیلتر فعالیت‌ها */
+var filterBtns = $all('.filter-btn'), filterCountEl = $('#filterCount');
+function applyFilter(key) {
+  var shown = 0;
+  $all('.act-card', actsGrid).forEach(function (card) {
+    var match = key === 'all' || card.dataset.cat === key;
+    card.classList.toggle('is-hidden', !match);
+    if (match) shown++;
+  });
+  if (filterCountEl) filterCountEl.textContent = shown + ' REPORTS';
+  // کارت‌های تازه‌نمایش‌داده‌شده را وارد کن
+  $all('.act-card.is-hidden', actsGrid).forEach(function (card) { card.classList.remove('in'); });
+  $all('.act-card:not(.is-hidden)', actsGrid).forEach(function (card) { card.classList.add('in'); });
+}
+if (filterBtns.length) {
+  filterBtns.forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      filterBtns.forEach(function (b) { b.setAttribute('aria-pressed', String(b === btn)); });
+      applyFilter(btn.dataset.filter);
+    });
+  });
+}
+applyFilter('all');
+
+/* ============ داده‌ی اخبار ============ */
+var NEWS_TAGS = {
+  notice: { label: 'اعلان', cls: 'chip--cult' },
+  news: { label: 'خبر', cls: 'chip--edu' },
+  program: { label: 'برنامه', cls: 'chip--sport' }
+};
+var NEWS = [
+  { tag: 'notice', date: '1405-09-22', title: 'آغاز ثبت‌نام دوره‌ی «مبانی بصیرت»؛ ظرفیت محدود',
+    short: 'دوره‌ی ده‌جلسه‌ای مبانی بصیرت از سه‌شنبه‌ی هفته‌ی آینده در پایگاه آغاز می‌شود.',
+    full: 'ثبت‌نام تا سقف ۵۰ نفر از طریق کانال رسمی پایگاه انجام می‌شود. جلسات هر سه‌شنبه ساعت ۱۷ برگزار و گواهی پایان دوره به شرکت‌کنندگان داده خواهد شد.' },
+  { tag: 'news', date: '1405-09-20', title: 'جلسه‌ی هم‌اندیشی اعضای پایگاه با فرمانده محله برگزار شد',
+    short: 'در این نشست، برنامه‌های زمستان و نقشه‌ی راه فعالیت‌های فرهنگی مرور شد.',
+    full: 'فرمانده محله بر تقویت حلقه‌های قرآنی و راه‌اندازی گروه‌های جدید ورزشی تأکید کرد؛ همچنین پیشنهاد اعضا برای برگزاری جشن «شب یلدا» با مشارکت خانواده‌ها تصویب شد.' },
+  { tag: 'program', date: '1405-09-18', title: 'برنامه‌ی ویژه‌ی جشن «شب یلدا» پایگاه',
+    short: 'جشن یلدا با اجرای گروه سرود، پذیرایی و مسابقه‌ی کتاب‌خوانی برگزار می‌شود.',
+    full: 'برنامه شامگاه دوشنبه ۳۰ آذر، از ساعت ۱۷ در حسینیه‌ی پایگاه آغاز می‌شود؛ ورود برای اهالی محله آزاد است. شرکت در مسابقه‌ی کتاب‌خوانی نیازمند ثبت‌نام قبلی در کانال است.' },
+  { tag: 'news', date: '1405-09-15', title: 'تیم فوتسال رهروان شهدا قهرمان جام محله شد',
+    short: 'در فینال جام فوتسال محله، تیم پایگاه با نتیجه‌ی ۳ بر ۲ به پیروزی رسید.',
+    full: 'گل‌های تیم در دقایق پایانی و با حمایت پرشور نیمکت به ثمر رسید. مراسم تقدیر از قهرمانان، جمعه‌ی آینده پیش از نماز جماعت انجام می‌شود.' },
+  { tag: 'notice', date: '1405-09-12', title: 'زمان‌بندی جدید نماز جماعت مطابق اوقات شرعی',
+    short: 'با کاهش طول روزها، نماز جماعت صبح از ساعت ۶:۳۵ برگزار می‌شود.',
+    full: 'نماز جماعت ظهر به ساعت ۱۲:۱۵ و نماز مغرب به وقت اذان تنظیم شده است؛ جدول کامل در بخش «برنامه‌ها» و کانال رسمی پایگاه در دسترس است.' },
+  { tag: 'news', date: '1405-09-10', title: 'اردوی زیارتی اعضای پایگاه، اسفندماه',
+    short: 'ثبت‌نام اردوی زیارتی عتبات عالیات برای اسفند ۱۴۰۵ آغاز شد.',
+    full: 'این اردوی سه‌روزه با حضور اعضای پایگاه و خانواده‌های آنان برگزار می‌شود. اولویت با اعضای فعال است و ثبت‌نام تا پایان دی‌ماه ادامه دارد.' },
+  { tag: 'news', date: '1405-09-07', title: 'قدردانی از فعالان جهادی پایگاه',
+    short: 'از ۲۰ رهرو فعال در طرح «خدمت‌کاران مؤمن» تقدیر شد.',
+    full: 'این طرح در پاییز با حضور بیش از ۸۰ جهادی انجام شد و بیش از ۳۰۰ خانواده‌ی محله را تحت پوشش داشت؛ ثبت‌نام گروه زمستان آغاز شده است.' },
+  { tag: 'program', date: '1405-09-04', title: 'مسابقه‌ی عکس و مستند «نگاه بسیجی»',
+    short: 'مهلت ارسال آثار تا ۳۰ آذر است؛ موضوع، «محله از نگاه رهروان» است.',
+    full: 'آثار با موبایل یا دوربین ثبت و از طریق کانال پایگاه ارسال می‌شود. سه اثر برگزیده در جشن یلدا معرفی و جایزه‌ی آنان اهدا خواهد شد.' },
+  { tag: 'notice', date: '1405-09-01', title: 'افتتاح کلاس قرآن پایگاه',
+    short: 'کلاس قرآن پایگاه هر سه‌شنبه، هم‌زمان با تفسیر قرآن برگزار می‌شود.',
+    full: 'دو سطح مبتدی و پیشرفته برای خواهران و برادران تعریف شده است؛ ثبت‌نام حضوری در پایگاه یا از طریق فرم عضویت انجام می‌شود.' },
+  { tag: 'news', date: '1405-08-27', title: 'راه‌اندازی حلقه‌ی خواهران در پایگاه',
+    short: 'حلقه‌های قرآن و مهارت‌های خانگی ویژه‌ی خواهران، پنجشنبه‌ها آغاز شد.',
+    full: 'این حلقه‌ها با حضور مربیان زن و در فضایی مستقل برگزار می‌شود؛ برنامه‌ی ماه آینده شامل کارگاه مهارت‌های خانگی و جلسه‌ی پرسش و پاسخ است.' },
+  { tag: 'program', date: '1405-08-24', title: 'دوره‌ی مهارت‌های رسانه‌ای سطح دو',
+    short: 'شرکت‌کنندگان کارگاه «قلم برای سنگر» به دوره‌ی سطح دو راه یافتند.',
+    full: 'در این دوره، تدوین ویدیوی کوتاه، گفت‌وگو با دوربین و اصول مصاحبه آموزش داده می‌شود؛ آثار پایانی در کانال پایگاه منتشر خواهد شد.' },
+  { tag: 'notice', date: '1405-08-20', title: 'تقدیر از اعضای فعال پاییز',
+    short: 'از رهروان پرتلاش سه‌ماهه‌ی نخست پاییز قدردانی شد.',
+    full: 'در جلسه‌ی هفتگی پایگاه، از ۱۵ عضو فعال در رسته‌های آموزشی، فرهنگی و جهادی با اهدای لوح تقدیر تشکر شد؛ فهرست کامل در کانال پایگاه منتشر شده است.' }
+];
+var newsGrid = $('#newsGrid'), newsMoreBtn = $('#newsMoreBtn');
+if (newsGrid) {
+  NEWS.forEach(function (n, i) {
+    var t = NEWS_TAGS[n.tag];
+    var card = document.createElement('article');
+    card.className = 'news-card reveal' + (i >= 6 ? ' is-hidden' : '');
+    card.innerHTML =
+      '<div class="news-card__meta">' +
+        '<span class="chip ' + t.cls + '">' + t.label + '</span>' +
+        '<span class="news-card__date">' + jalaliDateLabel(n.date) + '</span>' +
+      '</div>' +
+      '<h3>' + n.title + '</h3>' +
+      '<p>' + n.short + '</p>' +
+      '<div class="news-card__full">' + n.full + '</div>' +
+      '<button type="button" class="news-card__more" aria-expanded="false">' +
+        'ادامه مطلب <svg class="icon"><use href="#i-plus"/></svg>' +
+      '</button>';
+    newsGrid.appendChild(card);
+  });
+  revealPassed(); // کارت‌های تازه‌ساخته‌شده را در صورت نیاز آشکار کن
+  newsGrid.addEventListener('click', function (e) {
+    var btn = e.target.closest('.news-card__more');
+    if (!btn) return;
+    var card = btn.closest('.news-card');
+    var open = card.classList.toggle('is-open');
+    btn.setAttribute('aria-expanded', String(open));
+  });
+  if (newsMoreBtn) {
+    newsMoreBtn.addEventListener('click', function () {
+      var hidden = $all('.news-card.is-hidden', newsGrid);
+      var expanded = newsMoreBtn.dataset.expanded === '1';
+      if (!expanded && hidden.length) {
+        hidden.forEach(function (c) { c.classList.remove('is-hidden'); c.classList.add('in'); });
+        newsMoreBtn.dataset.expanded = '1';
+        newsMoreBtn.textContent = 'نمایش اخبار کمتر';
+      } else if (expanded) {
+        $all('.news-card', newsGrid).forEach(function (c, i) {
+          if (i >= 6) { c.classList.add('is-hidden'); c.classList.remove('in'); }
+        });
+        newsMoreBtn.dataset.expanded = '0';
+        newsMoreBtn.textContent = 'نمایش اخبار بیشتر';
+      }
+    });
+  }
+}
+
+/* ============ نظرسنجی کانال ============ */
+var pollBox = $('#channelPoll'), pollTotal = $('#pollTotal');
+var POLL_KEY = 'rs-poll-vote';
+function renderPoll() {
+  if (!pollBox) return;
+  var opts = $all('.poll-opt', pollBox);
+  var raw = null, voted = null;
+  try { raw = localStorage.getItem(POLL_KEY); } catch (e) {}
+  if (raw !== null && raw !== '') {
+    voted = +raw;
+    if (isNaN(voted) || voted < 0 || voted >= opts.length) voted = null;
+  }
+  var total = opts.reduce(function (s, o) { return s + (+o.dataset.votes); }, 0) + (voted !== null ? 1 : 0);
+  opts.forEach(function (o, i) {
+    var base = +o.dataset.votes + (i === voted ? 1 : 0);
+    var pct = total > 0 ? Math.round(base * 100 / total) : 0;
+    o.classList.toggle('poll-opt--voted', i === voted);
+    o.querySelector('.poll-opt__pct').textContent = voted !== null ? faDigits(pct) + '٪' : '—';
+    requestAnimationFrame(function () {
+      o.querySelector('.poll-opt__fill').style.width = (voted !== null ? pct : 0) + '%';
+    });
+  });
+  pollTotal.textContent = voted !== null
+    ? faDigits(total) + ' رأی — رأی شما ثبت شد (برای تغییر، گزینه‌ی دیگری را بزنید)'
+    : 'برای ثبت رأی، یک گزینه را انتخاب کنید';
+}
+if (pollBox) {
+  pollBox.addEventListener('click', function (e) {
+    var opt = e.target.closest('.poll-opt');
+    if (!opt) return;
+    var opts = $all('.poll-opt', pollBox);
+    var idx = opts.indexOf(opt);
+    try { localStorage.setItem(POLL_KEY, String(idx)); } catch (e2) {}
+    renderPoll();
+    showToast('رأی شما در نظرسنجی ثبت شد');
+  });
+  renderPoll();
+}
+
+/* ============ کپی آدرس کانال ============ */
+function copyText(text) {
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    return navigator.clipboard.writeText(text);
+  }
+  return new Promise(function (resolve, reject) {
+    var ta = document.createElement('textarea');
+    ta.value = text;
+    ta.style.position = 'fixed';
+    ta.style.opacity = '0';
+    document.body.appendChild(ta);
+    ta.select();
+    try { document.execCommand('copy') ? resolve() : reject(); }
+    catch (e) { reject(e); }
+    document.body.removeChild(ta);
+  });
+}
+var CHANNEL_URL = 'https://t.me/RahrovanShohada';
+$('#copyChannel').addEventListener('click', function () {
+  copyText(CHANNEL_URL).then(
+    function () { showToast('آدرس کانال کپی شد: @RahrovanShohada'); },
+    function () { showToast('کپی نشد؛ آدرس کانال: @RahrovanShohada'); }
+  );
+});
+
+/* ============ فرم عضویت ============ */
+var joinForm = $('#joinForm'), joinSuccess = $('#joinSuccess');
+function setFieldError(input, errId, hasError) {
+  var field = input.closest('.field');
+  field.classList.toggle('has-error', hasError);
+  input.setAttribute('aria-invalid', String(hasError));
+  var err = $('#' + errId);
+  if (err) err.style.display = hasError ? 'inline-block' : 'none';
+}
+function validPhone(v) {
+  v = enDigits(v).replace(/[\s\-()]/g, '');
+  return /^09\d{9}$/.test(v);
+}
+if (joinForm) {
+  joinForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var name = $('#joinName'), phone = $('#joinPhone');
+    var nameOk = name.value.trim().length >= 3;
+    var phoneOk = validPhone(phone.value);
+    setFieldError(name, 'nameErr', !nameOk);
+    setFieldError(phone, 'phoneErr', !phoneOk);
+    if (!nameOk) { name.focus(); return; }
+    if (!phoneOk) { phone.focus(); return; }
+    var code = 'RC-' + faDigits(String(Math.floor(1000 + Math.random() * 9000)));
+    $('#trackCode').textContent = code;
+    joinForm.style.display = 'none';
+    joinSuccess.classList.add('is-shown');
+    showToast('درخواست عضویت شما با موفقیت ثبت شد');
+  });
+  ['joinName', 'joinPhone'].forEach(function (id, i) {
+    $('#' + id).addEventListener('input', function () {
+      setFieldError(this, i === 0 ? 'nameErr' : 'phoneErr', false);
+    });
+  });
+  $('#joinReset').addEventListener('click', function () {
+    joinForm.reset();
+    joinForm.style.display = '';
+    joinSuccess.classList.remove('is-shown');
+    $('#joinName').focus();
+  });
+}
+
+/* ============ سوالات متداول ============ */
+var faqList = $('#faqList');
+if (faqList) {
+  faqList.addEventListener('click', function (e) {
+    var q = e.target.closest('.faq-q');
+    if (!q) return;
+    var item = q.closest('.faq-item');
+    var ans = item.querySelector('.faq-a');
+    var open = !item.classList.contains('is-open');
+    // در هر لحظه فقط یک پاسخ باز
+    $all('.faq-item.is-open', faqList).forEach(function (it) {
+      it.classList.remove('is-open');
+      it.querySelector('.faq-a').style.maxHeight = '';
+      it.querySelector('.faq-q').setAttribute('aria-expanded', 'false');
+    });
+    if (open) {
+      item.classList.add('is-open');
+      ans.style.maxHeight = ans.scrollHeight + 'px';
+      q.setAttribute('aria-expanded', 'true');
+    }
+  });
+}
+
+/* ============ دایالوگ خاطره ============ */
+var memoryDialog = $('#memoryDialog'), memoryForm = $('#memoryForm');
+var openMemory = $('#openMemoryDialog');
+if (openMemory && memoryDialog) {
+  openMemory.addEventListener('click', function () { memoryDialog.showModal(); });
+  $('#memoryClose').addEventListener('click', function () { memoryDialog.close(); });
+  memoryForm.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var nameEl = $('#memoryName'), textEl = $('#memoryText');
+    var nameOk = nameEl.value.trim().length >= 3;
+    var textOk = textEl.value.trim().length >= 10;
+    setFieldError(nameEl, 'memoryNameErr', !nameOk);
+    setFieldError(textEl, 'memoryTextErr', !textOk);
+    if (!nameOk) { nameEl.focus(); return; }
+    if (!textOk) { textEl.focus(); return; }
+    memoryDialog.close();
+    showToast('خاطره‌ی شما ثبت شد؛ پس از بررسی منتشر می‌شود');
+    memoryForm.reset();
+  });
+  memoryDialog.addEventListener('close', function () { memoryForm.reset(); });
+}
+
+/* ============ سال شمسی فوتر ============ */
+(function () {
+  var y = $('#faYear');
+  if (!y) return;
+  try {
+    var parts = new Intl.DateTimeFormat('en-US-u-ca-persian', { timeZone: 'Asia/Tehran', year: 'numeric' }).formatToParts(new Date());
+    var p = parts.filter(function (x) { return x.type === 'year'; })[0];
+    y.textContent = faDigits(p ? p.value : '');
+  } catch (e) { y.textContent = '۱۴۰۵'; }
+})();
+
+})();
+</script>
+</body>
+</html>

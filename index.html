@@ -7,6 +7,15 @@
 <meta name="description" content="وب‌سایت و کانال رسمی پایگاه مقاومت بسیج رهروان شهدا — برنامه‌های هفتگی، گزارش فعالیت‌ها، خاطرات، رویدادها، اخبار و اطلاعیه‌ها.">
 <meta name="theme-color" content="#0B3B2C">
 <meta name="color-scheme" content="light dark">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="رهروان شهدا">
+<meta property="og:title" content="رهروان شهدا | پایگاه مقاومت بسیج">
+<meta property="og:description" content="وب‌سایت و کانال رسمی پایگاه مقاومت بسیج رهروان شهدا — برنامه‌های هفتگی، گزارش فعالیت‌ها، خاطرات، رویدادها، اخبار و اطلاعیه‌ها.">
+<meta property="og:locale" content="fa_IR">
+<meta name="twitter:card" content="summary">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Organization","name":"پایگاه مقاومت بسیج رهروان شهدا","alternateName":"رهروان شهدا","description":"وب‌سایت و کانال رسمی پایگاه مقاومت بسیج رهروان شهدا","sameAs":["https://t.me/RahrovanShohada"],"knowsLanguage":"fa"}
+</script>
 <link rel="icon" href='data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><rect width="100" height="100" rx="16" fill="%230E5A41"/><path d="M28 82V52a22 22 0 0 1 44 0v30" fill="none" stroke="%23F3EEE2" stroke-width="7"/><path d="M50 8l3 9 9 3-9 3-3 9-3-9-9-3 9-3z" fill="%23F2A71B"/><rect x="20" y="82" width="60" height="7" fill="%23F3EEE2"/></svg>'>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -63,8 +72,12 @@
 }
 
 /* ===================== پایه ===================== */
-*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
-html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:light}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{scroll-behavior:smooth;scroll-padding-top:96px;color-scheme:light;-webkit-text-size-adjust:100%;text-size-adjust:100%}
+/* هیچ متنی در صفحه قابل انتخاب نیست — تنها فیلدهای فرم برای ویرایش انتخاب‌پذیرند */
+*,*::before,*::after{-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
+input,textarea,select{-webkit-user-select:text;user-select:text}
+img,svg{-webkit-user-drag:none;pointer-events:none}
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 body{
   font-family:var(--font-fa);
@@ -679,7 +692,7 @@ input,select,textarea{font-family:inherit}
 .field .req{color:var(--red)}
 .field input,.field select,.field textarea{
   width:100%;border:var(--bw) solid var(--line);background:var(--paper);
-  padding:.65em 1em;font-size:.95rem;font-weight:500;color:var(--ink);
+  padding:.65em 1em;font-size:16px;font-weight:500;color:var(--ink);
   transition:box-shadow .15s,border-color .15s;
 }
 .field input:focus,.field select:focus,.field textarea:focus{
@@ -940,7 +953,42 @@ dialog.memory-dialog::backdrop{background:rgba(23,21,18,.6)}
   .ticker__group + .ticker__group{display:none}
   .reveal{opacity:1;transform:none;transition:none}
   .pulse-dot{animation:none}
-  *{transition-duration:.01ms !important}
+/* ===================== بهینه‌سازی رندر بخش‌های پایین صفحه ===================== */
+#programs,#activities,#memories,#events,#news,#join,#voices,#faq,#contact{content-visibility:auto}
+#programs{contain-intrinsic-size:auto 1070px}
+#activities{contain-intrinsic-size:auto 1450px}
+#memories{contain-intrinsic-size:auto 1440px}
+#events{contain-intrinsic-size:auto 1050px}
+#news{contain-intrinsic-size:auto 985px}
+#join{contain-intrinsic-size:auto 1050px}
+#voices{contain-intrinsic-size:auto 590px}
+#faq{contain-intrinsic-size:auto 750px}
+#contact{contain-intrinsic-size:auto 850px}
+@media (max-width:1080px){
+  #programs{contain-intrinsic-size:auto 1100px}
+  #activities{contain-intrinsic-size:auto 3195px}
+  #memories{contain-intrinsic-size:auto 2750px}
+  #events{contain-intrinsic-size:auto 2215px}
+  #news{contain-intrinsic-size:auto 2015px}
+  #join{contain-intrinsic-size:auto 1535px}
+  #voices{contain-intrinsic-size:auto 1080px}
+  #faq{contain-intrinsic-size:auto 735px}
+  #contact{contain-intrinsic-size:auto 1545px}
+}
+
+/* ===================== چاپ ===================== */
+@media print{
+  *{-webkit-user-select:text;user-select:text}
+  body{background:#fff;color:#000;background-image:none;font-size:12pt;line-height:1.8}
+  .site-header,.ticker,.live-strip,.words-marquee,.footer,.back-top,.scroll-progress,
+  .btn,.hero__art,.phone,.toast-zone,.demo-badge,.map-card,.join-form-card{display:none !important}
+  section{content-visibility:visible !important;contain-intrinsic-size:auto !important}
+  .reveal{opacity:1 !important;transform:none !important}
+  .faq-a{display:block !important}
+  .section{padding-block:18px}
+  .section--dark,.section--dark *{background:#fff !important;color:#000 !important;border-color:#000 !important}
+  .act-card,.news-card,.event-card,.voice-card,.faq-item,.memory-card,.join-step,
+  .contact-card,.chan-stat,.prayer-chip,.schedule{box-shadow:none !important;break-inside:avoid}
 }
 </style>
 </head>
@@ -1783,6 +1831,7 @@ dialog.memory-dialog::backdrop{background:rgba(23,21,18,.6)}
     </div>
   </div>
 </section>
+</main>
 
 <!-- ===== مارکی کلمات ===== -->
 <div class="words-marquee" aria-hidden="true">
